@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patitas Store — Alimentos para Perros y Gatos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --yellow: #FFD400;
+      --yellow-hover: #F2C600;
+      --yellow-soft: #FFF7CC;
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --surface-soft: #F4F4F2;
+      --text: #181816;
+      --text-muted: #66655E;
+      --border: #EAE9E4;
+      --wa: #1E9E52;
+      --wa-hover: #178343;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== TOP BAR ESTILO MARKETPLACE AMARILLO ===== */
+    .topbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 250, 250, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 12px 16px;
+    }
+
+    .topbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: var(--yellow);
+      border-radius: 18px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 6px 20px rgba(24, 24, 22, 0.06);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--yellow);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .loc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--text);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 46px 10px 16px;
+      border-radius: 999px;
+      border: none;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      outline: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .search-wrap input::placeholder {
+      color: #8C8B84;
+    }
+
+    .search-btn {
+      position: absolute;
+      right: 5px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--text);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .topbar-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--text);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+      flex-shrink: 0;
+    }
+
+    .topbar-wa:hover { opacity: 0.88; }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px 64px;
+    }
+
+    /* ===== PANTALLA DE INICIO (HOME) ===== */
+    .home-view {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .hero-card {
+      position: relative;
+      background: var(--yellow);
+      border-radius: 22px;
+      padding: 28px 26px 24px;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s;
+    }
+
+    .hero-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(24, 24, 22, 0.1);
+      border-color: var(--text);
+    }
+
+    .hero-art {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 175px;
+      margin-bottom: 12px;
+    }
+
+    .hero-art svg {
+      height: 100%;
+      width: auto;
+      max-width: 240px;
+      filter: drop-shadow(0 10px 14px rgba(24, 24, 22, 0.12));
+      transition: transform 0.2s ease;
+    }
+
+    .hero-card:hover .hero-art svg {
+      transform: scale(1.04);
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .hero-sub {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: rgba(24, 24, 22, 0.78);
+      margin-top: 4px;
+    }
+
+    .hero-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(24, 24, 22, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .hero-card:hover .hero-arrow {
+      background: var(--text);
+      color: var(--yellow);
+      transform: translateX(3px);
+    }
+
+    /* ===== BANNER DE PEDIDO POR WHATSAPP ===== */
+    .custom-banner {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--yellow);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .custom-banner-text {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .custom-banner-text strong {
+      display: block;
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .custom-banner-text p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--wa);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+
+    .wa-btn:hover { background: var(--wa-hover); }
+
+    /* ===== SECCIÓN MARCAS Y ACCESOS EN HOME ===== */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .home-brands {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .home-brand-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .home-brand-card:hover {
+      border-color: var(--text);
+      background: var(--yellow-soft);
+      transform: translateY(-2px);
+    }
+
+    .home-brand-card strong {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .home-brand-card span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quick-tag:hover {
+      background: var(--yellow);
+      border-color: var(--yellow);
+    }
+
+    /* ===== VISTA DE CATÁLOGO (PRODUCTOS) ===== */
+    .catalog-view {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .catalog-view.active {
+      display: flex;
+    }
+
+    .home-view.hidden {
+      display: none;
+    }
+
+    .catalog-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .back-btn:hover {
+      background: var(--yellow);
+      border-color: var(--yellow);
+    }
+
+    .pet-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .pet-tab {
+      border: none;
+      background: transparent;
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pet-tab.active {
+      background: var(--yellow);
+      color: var(--text);
+    }
+
+    .meta-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .count-label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    select.sort-select {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #FFFFFF;
+    }
+
+    .pill.sub-pill.active {
+      background: var(--yellow);
+      border-color: var(--yellow-hover);
+      color: var(--text);
+    }
+
+    /* ===== GRILLA DE TARJETAS ===== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(24, 24, 22, 0.06);
+    }
+
+    .img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #FFFFFF;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 8px;
+      border: 1px solid #F1F0EC;
+    }
+
+    .img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-brand {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      background: var(--yellow-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .card-pet {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: capitalize;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.25;
+      min-height: 2.5em;
+    }
+
+    .weights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .weight-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .weight-btn.active {
+      background: var(--yellow);
+      border-color: var(--yellow-hover);
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #F1F0EC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price {
+      font-size: 1.28rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .card-wa {
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    .empty {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      text-align: center;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty p {
+      color: var(--text-muted);
+      max-width: 480px;
+    }
+
+    /* ===== RESPONSIVE MÓVIL ===== */
+    @media (max-width: 760px) {
+      .topbar {
+        padding: 10px 12px;
+        gap: 10px;
+      }
+      .loc-pill, .topbar-wa { display: none; }
+      .search-wrap { width: 100%; order: 3; min-width: 100%; }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .hero-card {
+        min-height: 210px;
+        padding: 20px;
+      }
+      .hero-art { height: 120px; }
+      .hero-title { font-size: 1.45rem; }
+      .meta-controls { width: 100%; justify-content: space-between; margin-left: 0; }
+    }
+
+    @media (max-width: 540px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .card { padding: 10px; gap: 8px; }
+      .card-title { font-size: 0.88rem; }
+      .price { font-size: 1.08rem; }
+      .card-footer { flex-direction: column; align-items: stretch; }
+      .card-wa { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- BARRA SUPERIOR AMARILLA CON BUSCADOR -->
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <button class="brand" id="homeLogoBtn" title="Volver al inicio">
+        <span class="brand-icon">🐾</span>
+        <span class="brand-name">Patitas Store</span>
+      </button>
+
+      <span class="loc-pill">📍 Mendoza</span>
+
+      <div class="search-wrap">
+        <input type="search" id="searchInput" placeholder="Buscar marca, alimento o peso (ej: Royal Canin, 15 kg, Urinary)..." autocomplete="off" />
+        <button class="search-btn" id="searchBtn" aria-label="Buscar">🔍</button>
+      </div>
+
+      <a class="topbar-wa" id="topWaLink" href="#" target="_blank" rel="noopener">
+        💬 WhatsApp
+      </a>
+    </header>
+  </div>
+
+  <main>
+    <!-- ==================== VISTA 1: INICIO ==================== -->
+    <section class="home-view" id="homeView">
+      <!-- Tarjetas grandes Perros y Gatos -->
+      <div class="hero-grid">
+        <button class="hero-card" data-open-pet="perros">
+          <div class="hero-art">
+            <!-- Ilustración Perro (si querés usar foto propia, reemplazá este SVG por <img src="perros.jpg" alt="Perros" />) -->
+            <svg viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse cx="110" cy="166" rx="64" ry="9" fill="#181816" fill-opacity="0.12"/>
+              <path d="M58 64C40 52 24 68 29 94C33 114 48 122 57 110" fill="#181816"/>
+              <path d="M162 64C180 52 196 68 191 94C187 114 172 122 163 110" fill="#181816"/>
+              <rect x="64" y="128" width="92" height="36" rx="18" fill="#181816"/>
+              <rect x="76" y="132" width="68" height="14" rx="7" fill="#0EA5E9"/>
+              <circle cx="110" cy="148" r="7" fill="#FFD400"/>
+              <ellipse cx="110" cy="84" rx="54" ry="52" fill="#FFFFFF" stroke="#181816" stroke-width="5"/>
+              <ellipse cx="88" cy="76" rx="14" ry="18" fill="#181816" fill-opacity="0.12"/>
+              <circle cx="88" cy="76" r="6.5" fill="#181816"/>
+              <circle cx="132" cy="76" r="6.5" fill="#181816"/>
+              <circle cx="90" cy="74" r="2" fill="#FFFFFF"/>
+              <circle cx="134" cy="74" r="2" fill="#FFFFFF"/>
+              <ellipse cx="110" cy="95" rx="11" ry="8" fill="#181816"/>
+              <path d="M100 107C104 114 116 114 120 107" stroke="#181816" stroke-width="4" stroke-linecap="round"/>
+              <path d="M104 112C104 120 116 120 116 112" fill="#F43F5E"/>
+            </svg>
+          </div>
+          <div class="hero-bottom">
+            <div>
+              <div class="hero-title">Perros</div>
+              <div class="hero-sub">Cachorro · Adulto · Senior · Clínicos</div>
+            </div>
+            <span class="hero-arrow">→</span>
+          </div>
+        </button>
+
+        <button class="hero-card" data-open-pet="gatos">
+          <div class="hero-art">
+            <!-- Ilustración Gato (si querés usar foto propia, reemplazá este SVG por <img src="gatos.jpg" alt="Gatos" />) -->
+            <svg viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse cx="110" cy="166" rx="64" ry="9" fill="#181816" fill-opacity="0.12"/>
+              <path d="M62 72L52 24L96 48Z" fill="#FFFFFF" stroke="#181816" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M158 72L168 24L124 48Z" fill="#FFFFFF" stroke="#181816" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M65 62L60 36L84 50Z" fill="#FDA4AF"/>
+              <path d="M155 62L160 36L136 50Z" fill="#FDA4AF"/>
+              <rect x="68" y="130" width="84" height="34" rx="17" fill="#181816"/>
+              <rect x="78" y="134" width="64" height="12" rx="6" fill="#F97316"/>
+              <circle cx="110" cy="148" r="7" fill="#FFD400"/>
+              <ellipse cx="110" cy="88" rx="52" ry="46" fill="#FFFFFF" stroke="#181816" stroke-width="5"/>
+              <circle cx="90" cy="82" r="6.5" fill="#181816"/>
+              <circle cx="130" cy="82" r="6.5" fill="#181816"/>
+              <circle cx="92" cy="80" r="2" fill="#FFFFFF"/>
+              <circle cx="132" cy="80" r="2" fill="#FFFFFF"/>
+              <path d="M104 94H116L110 101Z" fill="#F43F5E"/>
+              <path d="M110 101C107 107 100 107 98 103M110 101C113 107 120 107 122 103" stroke="#181816" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M48 88H72M46 98H72M148 88H172M148 98H174" stroke="#181816" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="hero-bottom">
+            <div>
+              <div class="hero-title">Gatos</div>
+              <div class="hero-sub">Gatito · Adulto · Castrado · Urinary</div>
+            </div>
+            <span class="hero-arrow">→</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Aviso visible de producto fuera de catálogo -->
+      <div class="custom-banner">
+        <div class="custom-banner-text">
+          <strong>¿No encontrás el alimento que buscás?</strong>
+          <p>En caso de buscar un producto que no se encuentre en el catálogo, escribime por WhatsApp, contame qué buscás y vemos cómo lo resolvemos.</p>
+        </div>
+        <a class="wa-btn" id="homeWaBannerBtn" href="#" target="_blank" rel="noopener">
+          💬 Escribime por WhatsApp
+        </a>
+      </div>
+
+      <!-- Explorar por Marca -->
+      <div>
+        <div class="section-head">
+          <h2>Explorar por marca</h2>
+          <button class="link-btn" id="viewAllBtn">Ver catálogo completo →</button>
+        </div>
+        <div class="home-brands" id="homeBrands"></div>
+      </div>
+
+      <!-- Accesos rápidos por necesidad / tipo -->
+      <div>
+        <div class="section-head">
+          <h2>Búsquedas rápidas</h2>
+        </div>
+        <div class="quick-tags" id="quickTags">
+          <button class="quick-tag" data-quick-type="cachorro">🐶 Cachorros y Gatitos</button>
+          <button class="quick-tag" data-quick-type="adulto">🐾 Adultos</button>
+          <button class="quick-tag" data-quick-type="senior">🦴 Senior / Edad 7+</button>
+          <button class="quick-tag" data-quick-type="urinario">💧 Urinary / Renal</button>
+          <button class="quick-tag" data-quick-type="control">⚖️ Control de peso / Castrados</button>
+          <button class="quick-tag" data-quick-type="humedo">🥫 Latas y Pouches</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 2: CATÁLOGO FILTRABLE ==================== -->
+    <section class="catalog-view" id="catalogView">
+      <div class="catalog-nav">
+        <button class="back-btn" id="backHomeBtn">← Inicio</button>
+
+        <div class="pet-tabs" id="petTabs">
+          <button class="pet-tab active" data-pet="todos">Todos</button>
+          <button class="pet-tab" data-pet="perros">Perros</button>
+          <button class="pet-tab" data-pet="gatos">Gatos</button>
+        </div>
+
+        <div class="meta-controls">
+          <span class="count-label" id="countLabel">Cargando...</span>
+          <select class="sort-select" id="sortSelect" aria-label="Ordenar por">
+            <option value="default">Orden original</option>
+            <option value="price-asc">Menor precio</option>
+            <option value="price-desc">Mayor precio</option>
+            <option value="name-asc">Nombre A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Filtro de marcas -->
+      <div class="filter-row" id="brandFilters"></div>
+
+      <!-- Filtro de etapa / tipo -->
+      <div class="filter-row" id="typeFilters">
+        <button class="pill sub-pill active" data-type="todos">Todos los tipos</button>
+        <button class="pill sub-pill" data-type="cachorro">Cachorro / Gatito</button>
+        <button class="pill sub-pill" data-type="adulto">Adulto</button>
+        <button class="pill sub-pill" data-type="senior">Senior / 7+</button>
+        <button class="pill sub-pill" data-type="urinario">Urinary / Renal</button>
+        <button class="pill sub-pill" data-type="control">Control de peso / Castrado</button>
+        <button class="pill sub-pill" data-type="humedo">Latas y Pouches</button>
+      </div>
+
+      <!-- Grilla de productos -->
+      <div class="grid" id="catalogGrid"></div>
+
+      <!-- Estado vacío con WhatsApp directo -->
+      <div class="empty" id="emptyState" style="display:none;">
+        <strong>No encontramos ese producto en el catálogo</strong>
+        <p>En caso de buscar un producto que no se encuentre en el catálogo, escribime por WhatsApp, contame qué buscás y vemos cómo lo resolvemos.</p>
+        <a class="wa-btn" id="emptyWaBtn" href="#" target="_blank" rel="noopener">
+          💬 Consultar por WhatsApp
+        </a>
+      </div>
+
+      <!-- Aviso visible también al final del catálogo -->
+      <div class="custom-banner" style="margin-top: 12px;">
+        <div class="custom-banner-text">
+          <strong>¿Buscás otra marca o presentación?</strong>
+          <p>En caso de buscar un producto que no se encuentre en el catálogo, escribime por WhatsApp, contame qué buscás y vemos cómo lo resolvemos.</p>
+        </div>
+        <a class="wa-btn" id="footerWaBannerBtn" href="#" target="_blank" rel="noopener">
+          💬 Escribime por WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ============================================================
+    // CONFIGURACIÓN (Google Sheets en vivo + tu WhatsApp)
+    // ============================================================
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUy1yCV2TyO5pqE9rXnS8KPb0EcIb_nwA3wa5VeQkEreYTCb4LcUjU7EME6bQFn7nwj1D6gEVFu8Mt/pub?gid=2102571750&single=true&output=csv";
+    const WHATSAPP_NUMBER = "5492615586074";
+    // ============================================================
+
+    const FALLBACK_DATA = [{"Nombre":"Premium Perro Adulto","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":11299,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-premium-perro-adulto.jpg?v=1793108589&width=600"},{"Nombre":"Premium Perro Adulto","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"20 kg","Precio":61899,"Imagen":""},{"Nombre":"Premium Perro Cachorro","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":12199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-premium-perro-cachorro.jpg?v=1793108551&width=600"},{"Nombre":"Premium Perro Cachorro","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":52999,"Imagen":""},{"Nombre":"Premium Perro Adulto Cordero","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":14999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-premium-perro-adulto-cordero.jpg?v=1793108454&width=600"},{"Nombre":"Premium Perro Adulto Cordero","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":74199,"Imagen":""},{"Nombre":"Equilibrium Perro Adulto Mediano y Grande","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":16199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-equilibrium-perro-adulto-mediano-grande.jpg?v=1793027550&width=600"},{"Nombre":"Equilibrium Perro Adulto Mediano y Grande","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":36299,"Imagen":""},{"Nombre":"Equilibrium Perro Adulto Mediano y Grande","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":61699,"Imagen":""},{"Nombre":"Equilibrium Perro Adulto Mediano y Grande","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"20 kg","Precio":75099,"Imagen":""},{"Nombre":"Equilibrium Perro Adulto Mediano y Grande","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"20+3 kg","Precio":75099,"Imagen":""},{"Nombre":"Equilibrium Perro Cachorro Mediano y Grande","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":17299,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-equilibrium-perro-cachorro-mediano-grande.jpg?v=1793027404&width=600"},{"Nombre":"Equilibrium Perro Cachorro Mediano y Grande","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":38799,"Imagen":""},{"Nombre":"Equilibrium Perro Cachorro Mediano y Grande","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":68999,"Imagen":""},{"Nombre":"Equilibrium Perro Adulto Senior","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":17399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-equilibrium-perero-adulto-senior.jpg?v=1793026337&width=600"},{"Nombre":"Equilibrium Perro Adulto Senior","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":71599,"Imagen":""},{"Nombre":"Equilibrium Perro Adulto Pequeño","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":17499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-equilibrium-perro-adulto-pequeno.jpg?v=1793027322&width=600"},{"Nombre":"Equilibrium Perro Adulto Pequeño","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":38799,"Imagen":""},{"Nombre":"Equilibrium Perro Adulto Pequeño","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":68999,"Imagen":""},{"Nombre":"Premium Perro Adulto Pequeño Cordero","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":17699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-premium-perro-adulto-pequeno-cordero_c413c4f3-4cea-4321-b085-c8dc0bbe2646.jpg?v=1793026442&width=600"},{"Nombre":"Premium Perro Adulto Pequeño Cordero","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":76499,"Imagen":""},{"Nombre":"Equilibrium Perro Cachorro Pequeño","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":18699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-equilibrium-perro-cachorro-pequeno.jpg?v=1793027587&width=600"},{"Nombre":"Equilibrium Perro Cachorro Pequeño","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":39899,"Imagen":""},{"Nombre":"Equilibrium Perro Adulto Control de Peso","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":19399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-equilibrium-perro-adulto-control-de-peso.jpg?v=1793027457&width=600"},{"Nombre":"Equilibrium Perro Adulto Control de Peso","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":79599,"Imagen":""},{"Nombre":"Perro Adulto Mediano y Grande Cordero y Arroz","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":19899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-cordero-perro-adulto-raza-mediana-y-grande-01.jpg?v=1746470629&width=600"},{"Nombre":"Perro Adulto Mediano y Grande Cordero y Arroz","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":45499,"Imagen":""},{"Nombre":"Perro Adulto Mediano y Grande Cordero y Arroz","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":82299,"Imagen":""},{"Nombre":"Perro Adulto Mediano y Grande Cordero y Arroz","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"15+3 kg","Precio":82299,"Imagen":""},{"Nombre":"Perro Adulto Pequeño Cordero y Arroz","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":21899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-cordero-perro-adulto-raza-pequena-01.jpg?v=1746470628&width=600"},{"Nombre":"Perro Adulto Pequeño Cordero y Arroz","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":48999,"Imagen":""},{"Nombre":"Perro Adulto Pequeño Cordero y Arroz","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":93399,"Imagen":""},{"Nombre":"Perro Cachorro Cordero y Arroz","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":21899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-cordero-perro-cachorro-01.jpg?v=1746470629&width=600"},{"Nombre":"Perro Cachorro Cordero y Arroz","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":48999,"Imagen":""},{"Nombre":"Perro Cachorro Cordero y Arroz","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":93399,"Imagen":""},{"Nombre":"Perro Adulto Cerdo y Legumbres","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":74899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-cerdo-perro-adulto-01.jpg?v=1746470625&width=600"},{"Nombre":"Perro Senior Cordero y Arroz","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":89199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-cordero-perro-adulto-senior-01.jpg?v=1746470610&width=600"},{"Nombre":"Perro Adulto Light Cordero y Arroz","Marca":"Old Prince","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":89199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-cordero-perro-adulto-light-bajas-calorias-01.jpg?v=1746470610&width=600"},{"Nombre":"Premium Gato Adulto","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":20999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-premium-gato-adulto.jpg?v=1793108642&width=600"},{"Nombre":"Premium Gato Adulto","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":42099,"Imagen":""},{"Nombre":"Premium Gato Adulto","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"15 kg","Precio":78299,"Imagen":""},{"Nombre":"Equilibrium Gato Adulto Esterilizado","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":27999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-equilibrium-gato-adulto-esterilizado.jpg?v=1793027379&width=600"},{"Nombre":"Equilibrium Gato Adulto Esterilizado","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":64699,"Imagen":""},{"Nombre":"Equilibrium Gato Adulto Pollo y Arroz","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":25499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-equilibrium-gato-adulto.jpg?v=1793027350&width=600"},{"Nombre":"Equilibrium Gato Adulto Pollo y Arroz","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":58899,"Imagen":""},{"Nombre":"Equilibrium Gato Adulto Pollo y Arroz","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"15 kg","Precio":111699,"Imagen":""},{"Nombre":"Gato Adulto Cordero y Arroz","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":34499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-gato-cordero-adulto-01.jpg?v=1746470624&width=600"},{"Nombre":"Gato Adulto Cordero y Arroz","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":73299,"Imagen":""},{"Nombre":"Equilibrium Gato Adulto Urinario","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":29199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-equilibrium-gato-adulto-urinario.jpg?v=1793027164&width=600"},{"Nombre":"Equilibrium Gato Adulto Urinario","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":67499,"Imagen":""},{"Nombre":"Gato Adulto Esterilizado Cordero y Arroz","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":37999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-gato-cordero-adulto-castrado-esterilizado-01.jpg?v=1746470623&width=600"},{"Nombre":"Gato Adulto Esterilizado Cordero y Arroz","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":84499,"Imagen":""},{"Nombre":"Equilibrium Gatito Cachorro","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":27999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-equilibrium-gatito-cachorro.jpg?v=1793027511&width=600"},{"Nombre":"Premium Gatito Cachorro","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":46299,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-premium-gatito-cachorro.jpg?v=1793108808&width=600"},{"Nombre":"Premium Gato Adulto Urinario","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":20999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-gato-adulto-urinario.jpg?v=1772207328&width=600"},{"Nombre":"Premium Gato Adulto Urinario","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":42099,"Imagen":""},{"Nombre":"Gato Cachorro Cordero y Arroz","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"1 kg","Precio":14299,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-gato-cordero-gatito-cachorro-kitten-01.jpg?v=1746470624&width=600"},{"Nombre":"Gato Cachorro Cordero y Arroz","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":37999,"Imagen":""},{"Nombre":"Premium Gato Adulto Cordero","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":21199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-old-prince-premium-gato-adulto-cordero.jpg?v=1789054007&width=600"},{"Nombre":"Premium Gato Adulto Cordero","Marca":"Old Prince","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":42099,"Imagen":""},{"Nombre":"Perro Adulto","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":15799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-agility-perro-adulto-mediano-grande.jpg?v=1758052557&width=600"},{"Nombre":"Perro Adulto","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"20 kg","Precio":72899,"Imagen":""},{"Nombre":"Perro Adulto","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"20+2 kg","Precio":72899,"Imagen":""},{"Nombre":"Perro Adulto Pequeño","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"1,5 kg","Precio":9799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-agility-perro-adulto-pequeno.jpg?v=1758052502&width=600"},{"Nombre":"Perro Adulto Pequeño","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":66699,"Imagen":""},{"Nombre":"Perro Cachorro","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":18299,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-agility-perro-cachorro.jpg?v=1758052591&width=600"},{"Nombre":"Perro Cachorro","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":65499,"Imagen":""},{"Nombre":"Perro Derma Control Piel Sensible","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":18399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-agility-perro-adulto-derma-control.jpg?v=1758052525&width=600"},{"Nombre":"Perro Derma Control Piel Sensible","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":69799,"Imagen":""},{"Nombre":"Lata Perro Adulto Carne","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"340 g","Precio":4999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/lata-agility-perro.-adulto-carne-vacuna.jpg?v=1758111507&width=600"},{"Nombre":"Perro Adulto Senior 7+","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":19599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-agility-perro-adulto-senior_d2c69e72-f657-401b-bc20-84d8366454bf.jpg?v=1758052431&width=600"},{"Nombre":"Perro Adulto Senior 7+","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":68299,"Imagen":""},{"Nombre":"Lata Perro Cachorro Carne","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"340 g","Precio":4999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/lata-agility-perro-cachorro-carne-vacuna.jpg?v=1758111486&width=600"},{"Nombre":"Agility+ Perro Control de Peso Pollo","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":68899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-agility_-perro-control-de-peso-pollo.jpg?v=1758116136&width=600"},{"Nombre":"Agility+ Perro Adulto Cordero","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":75599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-agility_-perro-adulto-cordero.jpg?v=1758116234&width=600"},{"Nombre":"Lata Agility+ Perro Adulto Cordero Digest Comfort","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"340 g","Precio":5599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/lata-agility_-perro-digest-comfort-cordero.jpg?v=1758112947&width=600"},{"Nombre":"Perro Control de Peso","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":19699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-agility-perro-control-de-peso.jpg?v=1770122949&width=600"},{"Nombre":"Lata Agility+ Perro Adulto Cordero Strong Heart","Marca":"Agility","Mascota":"perros","Categoria":"alimentos","Peso":"340 g","Precio":5599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/lata-agility_-perro-strong-heart-cordero.jpg?v=1758112985&width=600"},{"Nombre":"Gato Adulto","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":14499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-agility-gato-adulto.jpg?v=1758053930&width=600"},{"Nombre":"Gato Adulto","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"10 kg","Precio":69899,"Imagen":""},{"Nombre":"Gato Urinary","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":15799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-agility-gato-urinary.jpg?v=1758053907&width=600"},{"Nombre":"Gato Urinary","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"10 kg","Precio":75699,"Imagen":""},{"Nombre":"Gato Urinary","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"10+1 kg","Precio":75699,"Imagen":""},{"Nombre":"Gatito Cachorro Kitten","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":15799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-agility-gato-cachorro-kitten.jpg?v=1758053978&width=600"},{"Nombre":"Gatito Cachorro Kitten","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"10 kg","Precio":75699,"Imagen":""},{"Nombre":"Agility+ Gato Control de Peso Pollo","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":16799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-agility_-gato-control-de-peso-pollo.jpg?v=1758116338&width=600"},{"Nombre":"Agility+ Gato Control de Peso Pollo","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"10 kg","Precio":81199,"Imagen":""},{"Nombre":"Lata Gato Adulto Carne","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"90 g","Precio":2599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/lata-agility-gato-adulto-carne-vacuna-90gr.jpg?v=1758114358&width=600"},{"Nombre":"Lata Gato Adulto Carne","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"340 g","Precio":4999,"Imagen":""},{"Nombre":"Lata Gato Adulto Pollo","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"340 g","Precio":4999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/lata-agility-gato-adulto-pollo.jpg?v=1758114399&width=600"},{"Nombre":"Lata Gato Adulto Merluza","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"90 g","Precio":2599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/lata-agility-gato-adulto-merluza-90gr.jpg?v=1758114159&width=600"},{"Nombre":"Lata Gato Adulto Merluza","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"340 g","Precio":4999,"Imagen":""},{"Nombre":"Lata Gatito Cachorro Carne","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"90 g","Precio":2599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/lata-agility-gatito-carne-vacuna-90gr.jpg?v=1758114528&width=600"},{"Nombre":"Lata Gatito Cachorro Carne","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"340 g","Precio":4999,"Imagen":""},{"Nombre":"Lata Agility+ Gato Adulto Salmón Digest Comfort","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"340 g","Precio":5599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/lata-agility_-gato-salmon-digest-comfort.jpg?v=1758113970&width=600"},{"Nombre":"Lata Gato Adulto Urinary","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"340 g","Precio":4999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/lata-agility-gato-urinary-pollo.jpg?v=1758113924&width=600"},{"Nombre":"Lata Agility+ Gato Adulto Salmón Strong Heart","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"340 g","Precio":5599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/lata-agility_-gato-salmon-strong-heart.jpg?v=1758113947&width=600"},{"Nombre":"Agility+ Gato Adulto Salmón","Marca":"Agility","Mascota":"gatos","Categoria":"alimentos","Peso":"10 kg","Precio":77999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-agility_-gato-adulto-salmon.jpg?v=1758116291&width=600"},{"Nombre":"Perro Adulto Pequeño","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":25999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-perro-adulto-mini-pequeno-01.jpg?v=1755100833&width=600"},{"Nombre":"Perro Adulto Pequeño","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"12 kg","Precio":81899,"Imagen":""},{"Nombre":"Perro Adulto Pequeño","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"12+3 kg","Precio":81899,"Imagen":""},{"Nombre":"Perro Criadores","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"20 kg","Precio":102199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-perro-adulto-criadores-01_30a8604c-0046-4b1f-b86c-eb8fb94dbfb8.jpg?v=1755100774&width=600"},{"Nombre":"Perro Criadores","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"20+2 kg","Precio":102199,"Imagen":""},{"Nombre":"Perro Cachorro Mediano y Grande","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":25699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-perro-cachorro-mediano-grande-01.jpg?v=1755101121&width=600"},{"Nombre":"Perro Cachorro Mediano y Grande","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":102399,"Imagen":""},{"Nombre":"Perro Cachorro Mediano y Grande","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"15+3 kg","Precio":102399,"Imagen":""},{"Nombre":"Perro Light Control de Peso","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":25599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-perro-light-control-de-peso-01.jpg?v=1755100714&width=600"},{"Nombre":"Perro Light Control de Peso","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"12 kg","Precio":80399,"Imagen":""},{"Nombre":"Perro Light Control de Peso","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"12+3 kg","Precio":80399,"Imagen":""},{"Nombre":"Perro Adulto Mediano y Grande","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":24399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-perro-adulto-mediano-grande-01.jpg?v=1755100904&width=600"},{"Nombre":"Perro Adulto Mediano y Grande","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":95499,"Imagen":""},{"Nombre":"Perro Adulto Mediano y Grande","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"15+3 kg","Precio":95499,"Imagen":""},{"Nombre":"Lata Perro o Gato Adulto Energy Recovery","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"90 g","Precio":3299,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-lata-perro-gato-recovery-01.jpg?v=1755099675&width=600"},{"Nombre":"Lata Perro o Gato Adulto Energy Recovery","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"340 g","Precio":7499,"Imagen":""},{"Nombre":"Caja Ultra Perro Osteoarticular","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"1,5 kg","Precio":23499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-perro-osteoarticular-caja-01.jpg?v=1755101234&width=600"},{"Nombre":"Perro Cachorro Pequeño","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":28399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-perro-cachorro-mini-pequeno-01.jpg?v=1755101056&width=600"},{"Nombre":"Perro Cachorro Pequeño","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"12 kg","Precio":88999,"Imagen":""},{"Nombre":"Perro Cachorro Pequeño","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"12+3 kg","Precio":88999,"Imagen":""},{"Nombre":"Perro Adulto Senior Mediano y Grande","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":25799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-perro-senior-mediano-grande-01.jpg?v=1755100643&width=600"},{"Nombre":"Perro Adulto Senior Mediano y Grande","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":102399,"Imagen":""},{"Nombre":"Perro Adulto Senior Pequeño","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":28099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-perro-senior-mini-pequeno-01.jpg?v=1755100565&width=600"},{"Nombre":"Perro Adulto Senior Pequeño","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"12 kg","Precio":88999,"Imagen":""},{"Nombre":"Perro Dermaprotect Piel Sensible","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":29599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-perro-dermaprotect-piel-sensible-01.jpg?v=1755101299&width=600"},{"Nombre":"Perro Dermaprotect Piel Sensible","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"12 kg","Precio":93399,"Imagen":""},{"Nombre":"Katze Gato Adulto","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"1 kg","Precio":16699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-gato-adulto-high-quality-protein-01_111156ba-1a06-446c-b8a7-b4535ea368d2.jpg?v=1755101360&width=600"},{"Nombre":"Katze Gato Adulto","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":42599,"Imagen":""},{"Nombre":"Katze Gato Adulto","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":92799,"Imagen":""},{"Nombre":"Katze Gato Urinary","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"1 kg","Precio":16699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-gato-adulto-urinary-01.jpg?v=1755104394&width=600"},{"Nombre":"Katze Gato Urinary","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":42599,"Imagen":""},{"Nombre":"Katze Gato Urinary","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":92799,"Imagen":""},{"Nombre":"Katze Gato Urinary","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"10 kg","Precio":113399,"Imagen":""},{"Nombre":"Katze Gato Cachorro Kitten","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"1 kg","Precio":16699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-gatito-cachorro-kitten-01_c651e6b4-eb43-4feb-972c-5ff85853ca62.jpg?v=1755101411&width=600"},{"Nombre":"Katze Gato Cachorro Kitten","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":42599,"Imagen":""},{"Nombre":"Katze Gato Cachorro Kitten","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"10 kg","Precio":113399,"Imagen":""},{"Nombre":"Katze Gato Hairball Control de Stress","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"1 kg","Precio":16699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-gato-adulto-hairball-stress-control-01_25cd5329-ad30-4e98-b1ee-e8ad9b643bd6.jpg?v=1755101519&width=600"},{"Nombre":"Katze Gato Hairball Control de Stress","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":42599,"Imagen":""},{"Nombre":"Katze Gato Light Control de Peso","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"1 kg","Precio":16699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-gato-adulto-reduced-calorie-01_1ceb9487-ea19-4513-997c-ea04573fd41b.jpg?v=1755101467&width=600"},{"Nombre":"Katze Gato Light Control de Peso","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":42599,"Imagen":""},{"Nombre":"Katze Gato Light Control de Peso","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":92799,"Imagen":""},{"Nombre":"Katze Gato Light Control de Peso","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"10 kg","Precio":113399,"Imagen":""},{"Nombre":"Lata Katze Gato Adulto Salmón y Pollo","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"90 g","Precio":2999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/lata-sieger-gato-adulto-salmon-y-pollo-340gr-01.jpg?v=1755102226&width=600"},{"Nombre":"Lata Katze Gato Adulto Salmón y Pollo","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"340 g","Precio":6799,"Imagen":""},{"Nombre":"Katze Gato Castrado Esterilizado Indoor","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"1 kg","Precio":16699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-gato-adulto-castrado-sterilized-indoor-01_a6754c39-2174-45d3-afb3-34af2e23c214.jpg?v=1755100774&width=600"},{"Nombre":"Katze Gato Castrado Esterilizado Indoor","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":42599,"Imagen":""},{"Nombre":"Katze Gato Senior 7+","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"1 kg","Precio":16699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-gato-adulto-senior-7_-01_40415862-e9d0-4d1b-ad68-7ffa5ac92278.jpg?v=1755101657&width=600"},{"Nombre":"Katze Gato Senior 7+","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":42599,"Imagen":""},{"Nombre":"Lata Katze Gato Adulto Urinary Pollo","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"90 g","Precio":2999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/lata-alimento-sieger-urinary-pollo-90gr-01_1_f12f8ede-17bc-424e-89af-72165d3ba393.jpg?v=1758634646&width=600"},{"Nombre":"Lata Katze Gato Adulto Urinary Pollo","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"340 g","Precio":6799,"Imagen":""},{"Nombre":"Lata Katze Gato Adulto Hairball Pollo","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"90 g","Precio":2999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/lata-alimento-sieger-hairball-pollo-90gr-01_a510239d-9355-4704-9bd1-70c63a4a6cd5.jpg?v=1758634653&width=600"},{"Nombre":"Lata Katze Gato Adulto Hairball Pollo","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"340 g","Precio":6799,"Imagen":""},{"Nombre":"Lata Katze Gatito Kitten Pollo","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"90 g","Precio":2999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/sieger-lata-gatito-pollo-90gr-01_f205cb34-c679-483a-998f-932049dba7a5.jpg?v=1758634659&width=600"},{"Nombre":"Lata Katze Gatito Kitten Pollo","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"340 g","Precio":6799,"Imagen":""},{"Nombre":"Pouch Katze Gato Adulto Salmón y Pollo","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"100 g","Precio":3099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-gato-sieger-pouch-adulto-salmon-chicken-01.jpg?v=1755101971&width=600"},{"Nombre":"Pouch Perro o Gato Adulto Energy Recovery","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"100 g","Precio":2999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-pouch-sieger-recovery-perro-gato-01.jpg?v=1755099168&width=600"},{"Nombre":"Lata Perro Adulto Salmón y Pollo","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"340 g","Precio":6799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-lata-perro-adulto-salmon-chicken-01.jpg?v=1755099856&width=600"},{"Nombre":"Pouch Katze Gatito Kitten Pollo","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"100 g","Precio":3099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-gato-sieger-pouch-cachorro-kitten-01.jpg?v=1755102135&width=600"},{"Nombre":"Lata Katze Criadores Gato Adulto Pollo Carne Cerdo","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"340 g","Precio":6799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-lata-sieger-katze-criadores-gato-adulto-01.jpg?v=1755101909&width=600"},{"Nombre":"Lata Criadores Perro Adulto Pollo Carne Cerdo","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"340 g","Precio":6799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-lata-perro-criadores-01.jpg?v=1755099941&width=600"},{"Nombre":"Pouch Katze Gato Adulto Urinary Pollo","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"100 g","Precio":3099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-gato-sieger-pouch-urinary-chicken-01.jpg?v=1755102054&width=600"},{"Nombre":"Lata Perro Cachorro Salmón y Pollo","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"340 g","Precio":6799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-lata-perro-cachorro-salmon-chicken-01.jpg?v=1755099770&width=600"},{"Nombre":"Lata Perro Adulto Dermaprotect Cordero","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"340 g","Precio":6799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-lata-perro-dermaprotect-01.jpg?v=1755099591&width=600"},{"Nombre":"Pouch Perro Adulto Dermaprotect Cordero","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"100 g","Precio":2999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-pouch-sieger-perro-adulto-cordero-01.jpg?v=1755099244&width=600"},{"Nombre":"Katze Gato Adulto Criadores","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":110999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-sieger-gato-adulto-criadores-01_17e9985b-1ac2-4c82-af3c-ae1ac46c2698.jpg?v=1755100824&width=600"},{"Nombre":"Katze Gato Adulto Criadores","Marca":"Sieger","Mascota":"gatos","Categoria":"alimentos","Peso":"15 kg","Precio":128299,"Imagen":""},{"Nombre":"Pouch Criadores Perro Adulto Pollo Carne Cerdo","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"100 g","Precio":2599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-pouch-sieger-perro-criadores-01.jpg?v=1755099305&width=600"},{"Nombre":"Pouch Perro Adulto Salmón y Pollo","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"100 g","Precio":2699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-pouch-sieger-perro-adulto-salmon-pollo-01.jpg?v=1755099443&width=600"},{"Nombre":"Lata Perro Adulto Bajas Calorías Pollo","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"340 g","Precio":6799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-lata-sieger-perro-bajas-calorias-pollo-01.jpg?v=1755099105&width=600"},{"Nombre":"Pouch Perro Cachorro Salmón y Pollo","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"100 g","Precio":2999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-pouch-sieger-perro-cachorro-salmon-pollo-01.jpg?v=1755099375&width=600"},{"Nombre":"Lata Perro Adulto Senior Cordero","Marca":"Sieger","Mascota":"perros","Categoria":"alimentos","Peso":"340 g","Precio":6199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/lata-alimento-humedo-sieger-adulto-senior-cordero-01.jpg?v=1755099518&width=600"},{"Nombre":"Perro Adulto Mini Pequeño","Marca":"Ken L","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":13599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-kenl-perro-adulto-mini.pequeno.jpg?v=1790262597&width=600"},{"Nombre":"Perro Adulto Mini Pequeño","Marca":"Ken L","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":51799,"Imagen":""},{"Nombre":"Perro Cachorro","Marca":"Ken L","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":53299,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-kenl-perro-cachorro-01.jpg?v=1746561055&width=600"},{"Nombre":"Perro Adulto Mediano Grande","Marca":"Ken L","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":12899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-kenl-perro-adulto-mediano-grande.jpg?v=1790264449&width=600"},{"Nombre":"Perro Adulto Mediano Grande","Marca":"Ken L","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":49299,"Imagen":""},{"Nombre":"Perro Adulto Mediano Grande","Marca":"Ken L","Mascota":"perros","Categoria":"alimentos","Peso":"20 kg","Precio":60699,"Imagen":""},{"Nombre":"Perro Adulto Fit","Marca":"Ken L","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":14299,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-kenl-perro-adulto-fit-bajas-calorias.jpg?v=1790264403&width=600"},{"Nombre":"Perro Adulto Fit","Marca":"Ken L","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":54499,"Imagen":""},{"Nombre":"Perro Cachorro Mini Pequeño","Marca":"Ken L","Mascota":"perros","Categoria":"alimentos","Peso":"1,5 kg","Precio":7499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-kenl-perro-cachorro-mini-pequeno.jpg?v=1790264378&width=600"},{"Nombre":"Perro Cachorro Mini Pequeño","Marca":"Ken L","Mascota":"perros","Categoria":"alimentos","Peso":"8 kg","Precio":32599,"Imagen":""},{"Nombre":"Perro Cachorro Mediano Grande","Marca":"Ken L","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":14299,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-kenl-perro-cachorro-mediano-grande.jpg?v=1790264425&width=600"},{"Nombre":"Perro Cachorro Mediano Grande","Marca":"Ken L","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":54499,"Imagen":""},{"Nombre":"Perro Adulto Piel Sensible","Marca":"Ken L","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":14299,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-kenl-perro-adulto-piel-sensible.jpg?v=1793019818&width=600"},{"Nombre":"Perro Adulto Piel Sensible","Marca":"Ken L","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":54499,"Imagen":""},{"Nombre":"Perro Adulto Senior 7+","Marca":"Ken L","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":14299,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-kenl-perro-adulto-senior.jpg?v=1793019734&width=600"},{"Nombre":"Perro Adulto Senior 7+","Marca":"Ken L","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":54499,"Imagen":""},{"Nombre":"Gato Adulto","Marca":"Ken L","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":12599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-kenl-gato-adulto.jpg?v=1790263372&width=600"},{"Nombre":"Gato Adulto","Marca":"Ken L","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":42299,"Imagen":""},{"Nombre":"Gato Adulto","Marca":"Ken L","Mascota":"gatos","Categoria":"alimentos","Peso":"8 kg","Precio":46599,"Imagen":""},{"Nombre":"Gatito","Marca":"Ken L","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":13299,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-kenl-gatito-cachorro.jpg?v=1790263012&width=600"},{"Nombre":"Gatito","Marca":"Ken L","Mascota":"gatos","Categoria":"alimentos","Peso":"8 kg","Precio":48299,"Imagen":""},{"Nombre":"Gato Adulto Urinario","Marca":"Ken L","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":13299,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-kenl-gato-adulto-urinario.jpg?v=1793019782&width=600"},{"Nombre":"Gato Adulto Urinario","Marca":"Ken L","Mascota":"gatos","Categoria":"alimentos","Peso":"8 kg","Precio":48299,"Imagen":""},{"Nombre":"Gato Adulto Esterilizado Indoor","Marca":"Ken L","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":11799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-kenl-gato-esterilizado-castrado-indoor.jpg?v=1793019757&width=600"},{"Nombre":"Gato Adulto Esterilizado Indoor","Marca":"Ken L","Mascota":"gatos","Categoria":"alimentos","Peso":"8 kg","Precio":48299,"Imagen":""},{"Nombre":"Perro Adulto","Marca":"Biomax","Mascota":"perros","Categoria":"alimentos","Peso":"20 kg","Precio":42399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-biomax-perro-adulto.jpg?v=1770058214&width=600"},{"Nombre":"Perro Adulto Pequeño","Marca":"Biomax","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":32899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-biomax-perro-adulto-pequeno.jpg?v=1770058182&width=600"},{"Nombre":"Perro Cachorro","Marca":"Biomax","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":42399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-biomax-perro-cachorro_51b35dc7-7d25-43ee-869b-343e33173aa0.jpg?v=1770058598&width=600"},{"Nombre":"Gato Adulto Pescado","Marca":"Biomax","Mascota":"gatos","Categoria":"alimentos","Peso":"10 kg","Precio":28099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-biomax-gato-adulto-sabor-pescado.jpg?v=1770058198&width=600"},{"Nombre":"Perro Mini Adult","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"1 kg","Precio":16399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-mini-adult-01.jpg?v=1757164295&width=600"},{"Nombre":"Perro Mini Adult","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":44999,"Imagen":""},{"Nombre":"Perro Mini Adult","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":92999,"Imagen":""},{"Nombre":"Perro Mini Adult","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":152599,"Imagen":""},{"Nombre":"Perro Mini Puppy","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"1 kg","Precio":16499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-mini-puppy-01.jpg?v=1757164293&width=600"},{"Nombre":"Perro Mini Puppy","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":46899,"Imagen":""},{"Nombre":"Perro Mini Puppy","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":84899,"Imagen":""},{"Nombre":"Perro Mini Puppy","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":158299,"Imagen":""},{"Nombre":"Perro Renal","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"1,5 kg","Precio":28899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-dieta-renal-01.jpg?v=1757164289&width=600"},{"Nombre":"Perro Renal","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"10 kg","Precio":140199,"Imagen":""},{"Nombre":"Perro Medium Adult","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":42699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-medium-adult-01.jpg?v=1757164298&width=600"},{"Nombre":"Perro Medium Adult","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":88299,"Imagen":""},{"Nombre":"Perro Medium Adult","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":144999,"Imagen":""},{"Nombre":"Perro Bulldog Francés Adulto","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":51599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-bulldog-frances-adulto-01.jpg?v=1757164328&width=600"},{"Nombre":"Perro Bulldog Francés Adulto","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":105399,"Imagen":""},{"Nombre":"Perro Mini Weight Care","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"1 kg","Precio":18399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-mini-weight-care-01.jpg?v=1757164292&width=600"},{"Nombre":"Perro Mini Weight Care","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":49599,"Imagen":""},{"Nombre":"Perro Hepatic","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"1,5 kg","Precio":31599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-dieta-hepatic-01.jpg?v=1757164308&width=600"},{"Nombre":"Perro Hepatic","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"10 kg","Precio":153499,"Imagen":""},{"Nombre":"Perro Caniche Adulto","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"1 kg","Precio":18399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-caniche-adulto-01.jpg?v=1757164324&width=600"},{"Nombre":"Perro Caniche Adulto","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":51599,"Imagen":""},{"Nombre":"Perro Caniche Adulto","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":100199,"Imagen":""},{"Nombre":"Perro Mini Ageing edad 12+","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"1 kg","Precio":17499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-mini-ageing-12-01.jpg?v=1757164294&width=600"},{"Nombre":"Perro Mini Ageing edad 12+","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":47999,"Imagen":""},{"Nombre":"Perro Medium Puppy","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":47599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-medium-puppy-01.jpg?v=1757164296&width=600"},{"Nombre":"Perro Medium Puppy","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":154099,"Imagen":""},{"Nombre":"Perro Maxi Adult","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":42499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-maxi-adult-01.jpg?v=1757164302&width=600"},{"Nombre":"Perro Maxi Adult","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":144399,"Imagen":""},{"Nombre":"Perro Gastrointestinal","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"2 kg","Precio":38799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-dieta-gastrointestinal-01.jpg?v=1757164314&width=600"},{"Nombre":"Perro Gastrointestinal","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"10 kg","Precio":136499,"Imagen":""},{"Nombre":"Perro Mini Adult edad 8+","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"1 kg","Precio":17499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-mini-adult-senior-8-01.jpg?v=1757164295&width=600"},{"Nombre":"Perro Mini Adult edad 8+","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":47999,"Imagen":""},{"Nombre":"Perro Maxi Puppy","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":47599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-maxi-puppy-01.jpg?v=1757164300&width=600"},{"Nombre":"Perro Maxi Puppy","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":154099,"Imagen":""},{"Nombre":"Perro Bulldog Francés Puppy","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":56099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-bulldog-frances-puppy-01.jpg?v=1757164327&width=600"},{"Nombre":"Perro Urinary s/o","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"1,5 kg","Precio":30899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-dieta-urinary-so-01.jpg?v=1757164284&width=600"},{"Nombre":"Perro Urinary s/o","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"10 kg","Precio":151699,"Imagen":""},{"Nombre":"Gato Urinary s/o High Dilution","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"0,4 kg","Precio":15499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-dieta-urinary-so-01.jpg?v=1757164283&width=600"},{"Nombre":"Gato Urinary s/o High Dilution","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":46299,"Imagen":""},{"Nombre":"Gato Urinary s/o High Dilution","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":153799,"Imagen":""},{"Nombre":"Gato Urinary Care","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":40699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-adulto-urinary-care-01.jpg?v=1757164283&width=600"},{"Nombre":"Gato Urinary Care","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":151399,"Imagen":""},{"Nombre":"Gatos Castrados Weight Control","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":41399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-dieta-gatos-castrados-weight-control-01.jpg?v=1757164313&width=600"},{"Nombre":"Gatos Castrados Weight Control","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":78799,"Imagen":""},{"Nombre":"Gatos Castrados Weight Control","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":145899,"Imagen":""},{"Nombre":"Gatos Castrados Weight Control","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"12 kg","Precio":211499,"Imagen":""},{"Nombre":"Gato Fit","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":34799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-adulto-fit-01.jpg?v=1757164315&width=600"},{"Nombre":"Gato Fit","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":131399,"Imagen":""},{"Nombre":"Gato Fit","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"15 kg","Precio":221899,"Imagen":""},{"Nombre":"Gato Renal","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"2 kg","Precio":51599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-dieta-renal-01.jpg?v=1757164288&width=600"},{"Nombre":"Gato Hepatic","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":44899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-dieta-hepatic-01.jpg?v=1757164309&width=600"},{"Nombre":"Gato Indoor","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":37199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-adulto-indoor-01.jpg?v=1757164306&width=600"},{"Nombre":"Gato Indoor","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":131399,"Imagen":""},{"Nombre":"Gatito Kitten","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"0,4 kg","Precio":13699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-cachorro-kitten-01.jpg?v=1757164305&width=600"},{"Nombre":"Gatito Kitten","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":39699,"Imagen":""},{"Nombre":"Gatito Kitten","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":131299,"Imagen":""},{"Nombre":"Perro Medium Weight Care","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":48299,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-medium-weight-care-01.jpg?v=1757164296&width=600"},{"Nombre":"Perro Medium Weight Care","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"10 kg","Precio":111599,"Imagen":""},{"Nombre":"Perro Diabetic","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"2 kg","Precio":45399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-dieta-diabetic-01.jpg?v=1757164320&width=600"},{"Nombre":"Perro Diabetic","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"10 kg","Precio":159299,"Imagen":""},{"Nombre":"Perro Salchicha Adulto","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":51599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-salchicha-dachshund-adulto-01.jpg?v=1757164321&width=600"},{"Nombre":"Lata Perro y Gato Recovery Wet","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"195 g","Precio":9699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-royal-canin-recovery-01.jpg?v=1757164277&width=600"},{"Nombre":"Pouch Gato Renal Chicken Wet","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"85 g","Precio":4799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-royal-canin-gato-pouch-renal-chicken-01.jpg?v=1757164271&width=600"},{"Nombre":"Gato Gastrointestinal Fibre Response","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"2 kg","Precio":59599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-dieta-gastrointestinal-fibre-response-01.jpg?v=1757164316&width=600"},{"Nombre":"Gato Early Renal","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":49799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-dieta-early-renal-01.jpg?v=1757164267&width=600"},{"Nombre":"Gato Early Renal","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":80699,"Imagen":""},{"Nombre":"Gato Sensible","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":37199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-adulto-sensible-01.jpg?v=1757164286&width=600"},{"Nombre":"Gato Sensible","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":131399,"Imagen":""},{"Nombre":"Perro Satiety Support","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"1,5 kg","Precio":29599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-dieta-satiety-support-01.jpg?v=1757164287&width=600"},{"Nombre":"Perro Satiety Support","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":107599,"Imagen":""},{"Nombre":"Perro Satiety Support","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":192099,"Imagen":""},{"Nombre":"Perro Golden Adulto","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"12 kg","Precio":134199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-golden-retriever-adulto-01.jpg?v=1757164311&width=600"},{"Nombre":"Pouch Gato Instinctive Wet","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"85 g","Precio":4099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-royal-canin-pouch-instinctive-01.jpg?v=1757164269&width=600"},{"Nombre":"Gato Weight Care Light","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":39499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-adulto-weight-care-01.jpg?v=1757164303&width=600"},{"Nombre":"Gato Weight Care Light","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":140099,"Imagen":""},{"Nombre":"Gato Gastrointestinal","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"2 kg","Precio":56399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-dieta-gastrointestinal-01.jpg?v=1757164315&width=600"},{"Nombre":"Gato Indoor edad 7+","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":39099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-adulto-indoor-senior-7-01.jpg?v=1757164305&width=600"},{"Nombre":"Gato Indoor edad 7+","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":137999,"Imagen":""},{"Nombre":"Perro Hypoallergenic","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"2 kg","Precio":47699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-dieta-hypoallergenic-01.jpg?v=1757164308&width=600"},{"Nombre":"Perro Hypoallergenic","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"10 kg","Precio":162399,"Imagen":""},{"Nombre":"Perro Medium Dermacomfort","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":41099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-medium-dermacomfort-01.jpg?v=1757164297&width=600"},{"Nombre":"Perro Medium Dermacomfort","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"10 kg","Precio":101699,"Imagen":""},{"Nombre":"Gato Hairball Care","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":40699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-adulto-hairball-care-01.jpg?v=1757164309&width=600"},{"Nombre":"Pouch Gato Weight Care Wet","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"85 g","Precio":4099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-royal-canin-gato-pouch-weight-care-01.jpg?v=1757164268&width=600"},{"Nombre":"Perro Maxi Weight Care","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"10 kg","Precio":111599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-maxi-weight-care-01.jpg?v=1757164299&width=600"},{"Nombre":"Pouch Gatito Kitten","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"85 g","Precio":4099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-royal-canin-pouch-kitten-01.jpg?v=1757164262&width=600"},{"Nombre":"Perro Mini Indoor Adult","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"1 kg","Precio":16499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-mini-indoor-adult-01.jpg?v=1757164293&width=600"},{"Nombre":"Perro Mini Indoor Adult","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":44999,"Imagen":""},{"Nombre":"Perro Yorkshire Terrier Adulto","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"1 kg","Precio":18399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-yorkshire-adulto-01.jpg?v=1757164282&width=600"},{"Nombre":"Perro Yorkshire Terrier Adulto","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":51599,"Imagen":""},{"Nombre":"Pouch Gato Instinctive 7+ Wet","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"85 g","Precio":4099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-royal-canin-pouch-instinctive-7-01.jpg?v=1757164270&width=600"},{"Nombre":"Perro Giant Junior","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":154099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-giant-junior-01.jpg?v=1757164312&width=600"},{"Nombre":"Perro Maxi Ageing edad 8+","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":158799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-maxi-ageing-8-01.jpg?v=1757164301&width=600"},{"Nombre":"Pouch Gato Urinary S/O Wet","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"85 g","Precio":4799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-royal-canin-gato-pouch-urinary-01.jpg?v=1757164272&width=600"},{"Nombre":"Perro Giant Adult","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":137499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-giant-adult-01.jpg?v=1757164313&width=600"},{"Nombre":"Lata Perro Renal Wet","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"200 g","Precio":7699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-royal-canin-perro-renal-01.jpg?v=1757164276&width=600"},{"Nombre":"Perro Hypoallergenic Small Dog","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"2 kg","Precio":48299,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-dieta-hypoallergenic-small-dog-01.jpg?v=1757164307&width=600"},{"Nombre":"Perro Mini Dermacomfort","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"1 kg","Precio":18099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-mini-dermacomfort-01.jpg?v=1757164294&width=600"},{"Nombre":"Perro Mini Dermacomfort","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":47499,"Imagen":""},{"Nombre":"Perro Bulldog Inglés Adulto","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"12 kg","Precio":134199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-bulldog-ingles-adulto-01.jpg?v=1757164328&width=600"},{"Nombre":"Gato Satiety Support","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":40999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-dieta-satiety-support-01.jpg?v=1757164287&width=600"},{"Nombre":"Gato Hypoallergenic","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":56999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-dieta-hypoallergenic-01.jpg?v=1757164307&width=600"},{"Nombre":"Gato Hypoallergenic","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"2 kg","Precio":67499,"Imagen":""},{"Nombre":"Pouch Gato Early Renal Wet","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"85 g","Precio":4799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-royal-canin-gato-pouch-early-renal-01.jpg?v=1757164268&width=600"},{"Nombre":"Perro Ovejero Alemán Adulto","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"12 kg","Precio":134199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-ovejero-aleman-adulto-01.jpg?v=1757164290&width=600"},{"Nombre":"Gato Ageing edad 12+","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"2 kg","Precio":56999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-adulto-senior-ageing-12-01.jpg?v=1757164273&width=600"},{"Nombre":"Perro Caniche Puppy","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"1 kg","Precio":19299,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-caniche-puppy-01.jpg?v=1757164323&width=600"},{"Nombre":"Perro Caniche Puppy","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":49499,"Imagen":""},{"Nombre":"Pouch Gato Ageing 12+","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"85 g","Precio":4099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-royal-canin-pouch-ageing-12-01.jpg?v=1757164262&width=600"},{"Nombre":"Perro Golden Puppy","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"12 kg","Precio":145399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-golden-retriever-puppy-01.jpg?v=1757164310&width=600"},{"Nombre":"Gatito Babycat & Mother","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"0,4 kg","Precio":13699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-cachorro-babycat-and-mother-01.jpg?v=1757164330&width=600"},{"Nombre":"Gatito Babycat & Mother","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":41699,"Imagen":""},{"Nombre":"Perro Medium Ageing edad 10+","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":159499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-medium-ageing-10-01.jpg?v=1757164297&width=600"},{"Nombre":"Perro Maxi Adult edad 5+","Marca":"Royal Canin","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":158799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-perro-maxi-adult-senior-5-01.jpg?v=1757164301&width=600"},{"Nombre":"Gato Exigent","Marca":"Royal Canin","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":37199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-royal-canin-gato-adulto-exigent-01.jpg?v=1757164317&width=600"},{"Nombre":"Perro Adulto Pequeño","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"1 kg","Precio":14699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-pro-plan-perro-adulto-raza-pequena-01.jpg?v=1751330691&width=600"},{"Nombre":"Perro Adulto Pequeño","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":38399,"Imagen":""},{"Nombre":"Perro Adulto Pequeño","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":78699,"Imagen":""},{"Nombre":"Perro Adulto Pequeño","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"12+3 kg","Precio":97899,"Imagen":""},{"Nombre":"Perro Adulto Mediano","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":36699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-pro-plan-perro-adulto-raza-mediana-01.jpg?v=1751330692&width=600"},{"Nombre":"Perro Adulto Mediano","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":122399,"Imagen":""},{"Nombre":"Perro Adulto Mediano","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"15+3 kg","Precio":122399,"Imagen":""},{"Nombre":"Perro Cachorro Pequeño","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"1 kg","Precio":16199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-pro-plan-perro-cachorro-raza-pequena-01.jpg?v=1751330684&width=600"},{"Nombre":"Perro Cachorro Pequeño","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":42399,"Imagen":""},{"Nombre":"Perro Cachorro Pequeño","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":86899,"Imagen":""},{"Nombre":"Perro Adulto Pequeño edad 7+ Active Mind","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":42299,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-pro-plan-perro-adulto-active-mind-raza-pequena-01.jpg?v=1751330695&width=600"},{"Nombre":"Perro Adulto Pequeño edad 7+ Active Mind","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":86799,"Imagen":""},{"Nombre":"Perro Cachorro Mediano","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":40399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-pro-plan-perro-cachorro-raza-mediana-01.jpg?v=1751330686&width=600"},{"Nombre":"Perro Cachorro Mediano","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":134699,"Imagen":""},{"Nombre":"Perro Adulto Pequeño Bajas Calorías","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":44199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-pro-plan-perro-adulto-bajas-calorias-raza-pequena-01.jpg?v=1751330683&width=600"},{"Nombre":"Perro Adulto Pequeño Bajas Calorías","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":90499,"Imagen":""},{"Nombre":"Perro Adulto Grande","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":36699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-pro-plan-perro-adulto-raza-grande-01.jpg?v=1751330692&width=600"},{"Nombre":"Perro Adulto Grande","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":122399,"Imagen":""},{"Nombre":"Perro Cachorro Grande","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":40499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-pro-plan-perro-cachorro-raza-grande-01.jpg?v=1751330685&width=600"},{"Nombre":"Perro Cachorro Grande","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":134699,"Imagen":""},{"Nombre":"Perro Adulto Mediano y Grande edad 7+ Active Mind","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":40399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-pro-plan-perro-adulto-active-mind-raza-mediana-grande-01.jpg?v=1751330696&width=600"},{"Nombre":"Perro Adulto Mediano y Grande edad 7+ Active Mind","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":134999,"Imagen":""},{"Nombre":"Perro Adulto Mediano y Grande Bajas Calorías","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":42399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-pro-plan-perro-adulto-bajas-calorias-raza-mediana-grande-01.jpg?v=1751330684&width=600"},{"Nombre":"Perro Adulto Mediano y Grande Bajas Calorías","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"12 kg","Precio":113099,"Imagen":""},{"Nombre":"Pouch Perro Adulto Pollo","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"100 g","Precio":2599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-humedo-purina-pro-plan-pouch-perro-adulto-pollo-01.jpg?v=1751330693&width=600"},{"Nombre":"Perro Urinary","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"2 kg","Precio":28899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-perro-purina-pro-plan-veterinary-diets-urinary-01.jpg?v=1751330655&width=600"},{"Nombre":"Perro Urinary","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":84999,"Imagen":""},{"Nombre":"Perro Gastrointestinal","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"2 kg","Precio":29399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-perro-purina-pro-plan-veterinary-diets-gastrointestinal-01.jpg?v=1751330657&width=600"},{"Nombre":"Perro Gastrointestinal","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":87199,"Imagen":""},{"Nombre":"Gato Adulto","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"1 kg","Precio":19799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-gato-purina-pro-plan-adulto-01.jpg?v=1751330695&width=600"},{"Nombre":"Gato Adulto","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":50399,"Imagen":""},{"Nombre":"Gato Adulto","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":105799,"Imagen":""},{"Nombre":"Gato Adulto","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"15 kg","Precio":182199,"Imagen":""},{"Nombre":"Gato Castrado Sterilized","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"1 kg","Precio":21999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-gato-purina-pro-plan-adulto-castrado-01.jpg?v=1751330681&width=600"},{"Nombre":"Gato Castrado Sterilized","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":57999,"Imagen":""},{"Nombre":"Gato Castrado Sterilized","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":121799,"Imagen":""},{"Nombre":"Pouch Gato Adulto Salmón","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"85 g","Precio":2899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-gato-purina-pro-plan-humedo-pouch-adulto-salmon-01.jpg?v=1751330689&width=600"},{"Nombre":"Gato Urinary","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"1 kg","Precio":21999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-gato-purina-pro-plan-adulto-urinary-01.jpg?v=1751330680&width=600"},{"Nombre":"Gato Urinary","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":57899,"Imagen":""},{"Nombre":"Gato Urinary","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":115799,"Imagen":""},{"Nombre":"Gato Urinary","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"15 kg","Precio":195099,"Imagen":""},{"Nombre":"Gato Urinary","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"15+3 kg","Precio":195099,"Imagen":""},{"Nombre":"Pouch Gato Adulto Pollo","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"85 g","Precio":2899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-gato-purina-pro-plan-humedo-pouch-adulto-pollo-01.jpg?v=1751330690&width=600"},{"Nombre":"Gato Gastrointestinal","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":27399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-gato-purina-pro-plan-veterinay-diets-gastrointestinal-01.jpg?v=1751330651&width=600"},{"Nombre":"Gatito Kitten","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"1 kg","Precio":20899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-gato-purina-pro-plan-kitten-01.jpg?v=1751330687&width=600"},{"Nombre":"Gatito Kitten","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":55499,"Imagen":""},{"Nombre":"Gatito Kitten","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":116699,"Imagen":""},{"Nombre":"Pouch Gato Castrado Pollo","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"85 g","Precio":2899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-gato-purina-pro-plan-humedo-pouch-castrado-pollo-01.jpg?v=1751330689&width=600"},{"Nombre":"Gato Adulto Live Clear","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"1 kg","Precio":25899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-purina-pro-plan-gato-adulto-live-clear-01.jpg?v=1751330663&width=600"},{"Nombre":"Gato Adulto Live Clear","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":67999,"Imagen":""},{"Nombre":"Gato Renal Function Etapa Avanzada","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":25499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-gato-purina-pro-plan-veterinay-diets-renal-advanced-01.jpg?v=1751330650&width=600"},{"Nombre":"Gato Urinary St/Ox","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":30499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-gato-purina-pro-plan-veterinay-diets-urinary-01.jpg?v=1751330652&width=600"},{"Nombre":"Gato Urinary St/Ox","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":111399,"Imagen":""},{"Nombre":"Perro Adulto Mediano y Grande Piel Sensible","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":42199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-pro-plan-perro-adulto-piel-sensible-raza-mediana-grande-01.jpg?v=1751330682&width=600"},{"Nombre":"Perro Adulto Mediano y Grande Piel Sensible","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"12 kg","Precio":112899,"Imagen":""},{"Nombre":"Perro Adulto Pequeño Piel y Estómago Sensible","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":44199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-pro-plan-perro-adulto-piel-estomago-sensible-raza-pequena-01.jpg?v=1751330643&width=600"},{"Nombre":"Perro Adulto Pequeño Piel y Estómago Sensible","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":90799,"Imagen":""},{"Nombre":"Perro Adulto Pequeño Piel Sensible","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":44199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-pro-plan-perro-adulto-piel-sensible-raza-pequena-01.jpg?v=1751330681&width=600"},{"Nombre":"Perro Adulto Pequeño Piel Sensible","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":90799,"Imagen":""},{"Nombre":"Perro Obesidad","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"2 kg","Precio":30699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-perro-purina-pro-plan-veterinary-diets-obesity-01.jpg?v=1751330656&width=600"},{"Nombre":"Perro Obesidad","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":90299,"Imagen":""},{"Nombre":"Perro Renal Function","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"2 kg","Precio":32199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-perro-purina-pro-plan-veterinary-diets-renal-01.jpg?v=1751330656&width=600"},{"Nombre":"Perro Renal Function","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":95599,"Imagen":""},{"Nombre":"Gato Adulto edad 7+","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":55499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-gato-purina-pro-plan-adulto-senior-01.jpg?v=1751330694&width=600"},{"Nombre":"Gato Adulto edad 7+","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":116299,"Imagen":""},{"Nombre":"Perro Adulto Mediano y Grande Piel y Estómago Sensible","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":44199,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-pro-plan-perro-adulto-piel-estomago-sensible-raza-mediana-grande-01.jpg?v=1751330644&width=600"},{"Nombre":"Perro Adulto Mediano y Grande Piel y Estómago Sensible","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"12 kg","Precio":117699,"Imagen":""},{"Nombre":"Pouch Gatito Kitten Pollo","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"85 g","Precio":2899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-gato-purina-pro-plan-humedo-pouch-kitten-01.jpg?v=1751330687&width=600"},{"Nombre":"Gato Obesidad","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":31099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-gato-purina-pro-plan-veterinay-diets-obesity-01.jpg?v=1751330653&width=600"},{"Nombre":"Gato Piel & Estómago Sensible","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"1 kg","Precio":23099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-gato-purina-pro-plan-sensitive-piel-estomago-01.jpg?v=1751330642&width=600"},{"Nombre":"Gato Piel & Estómago Sensible","Marca":"Pro Plan","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":60899,"Imagen":""},{"Nombre":"Perro Neurológico Neurocare","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"2 kg","Precio":37999,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-perro-purina-pro-plan-veterinary-diets-neurocare-01.jpg?v=1751330654&width=600"},{"Nombre":"Perro Adulto Pequeño Exigent","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":43799,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-pro-plan-perro-adulto-exigent-raza-pequena-01.jpg?v=1751330688&width=600"},{"Nombre":"Perro Adulto Pequeño Exigent","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":89999,"Imagen":""},{"Nombre":"Perro Movilidad Articular","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"2 kg","Precio":37899,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-perro-purina-pro-plan-veterinary-diets-movilidad-articular-01.jpg?v=1751330654&width=600"},{"Nombre":"Perro Movilidad Articular","Marca":"Pro Plan","Mascota":"perros","Categoria":"alimentos","Peso":"7,5 kg","Precio":111499,"Imagen":""},{"Nombre":"Perro Adulto Control de Peso","Marca":"Club Performance","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":88099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-club-performance-perro-adulto-control-de-peso-01.jpg?v=1757164171&width=600"},{"Nombre":"Gatito Kitten","Marca":"Club Performance","Mascota":"gatos","Categoria":"alimentos","Peso":"1,5 kg","Precio":24399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-club-performance-gato-cachorro-kitten-01.jpg?v=1757164173&width=600"},{"Nombre":"Gatito Kitten","Marca":"Club Performance","Mascota":"gatos","Categoria":"alimentos","Peso":"7,5 kg","Precio":80399,"Imagen":""},{"Nombre":"Gato Adulto","Marca":"Upper Crock","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":17499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-upper-crock-gato-adulto.jpg?v=1770067912&width=600"},{"Nombre":"Gato Adulto","Marca":"Upper Crock","Mascota":"gatos","Categoria":"alimentos","Peso":"10 kg","Precio":40399,"Imagen":""},{"Nombre":"Perro Adulto Pequeño","Marca":"Upper Crock","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":13099,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-upper-crock-perro-adulto-pequeno.jpg?v=1770067977&width=600"},{"Nombre":"Perro Adulto Pequeño","Marca":"Upper Crock","Mascota":"perros","Categoria":"alimentos","Peso":"8 kg","Precio":28499,"Imagen":""},{"Nombre":"Perro Adulto Pequeño","Marca":"Upper Crock","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":48399,"Imagen":""},{"Nombre":"Criadores Perro Adulto","Marca":"Upper Crock","Mascota":"perros","Categoria":"alimentos","Peso":"21 kg","Precio":59699,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-upper-crock-perro-adulto-criadores.jpg?v=1770068022&width=600"},{"Nombre":"Perro Adulto Mediano y Grande","Marca":"Upper Crock","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":12399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-upper-crock-perro-adulto.jpg?v=1770068000&width=600"},{"Nombre":"Perro Adulto Mediano y Grande","Marca":"Upper Crock","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":44999,"Imagen":""},{"Nombre":"Gato Adulto Castrado","Marca":"Upper Crock","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":24499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-upper-crock-gato-adulto-castrado.jpg?v=1770067895&width=600"},{"Nombre":"Gato Adulto Castrado","Marca":"Upper Crock","Mascota":"gatos","Categoria":"alimentos","Peso":"10 kg","Precio":60799,"Imagen":""},{"Nombre":"Perro Cachorro","Marca":"Upper Crock","Mascota":"perros","Categoria":"alimentos","Peso":"3 kg","Precio":13399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-upper-crock-perro-cachorro.jpg?v=1770067961&width=600"},{"Nombre":"Perro Cachorro","Marca":"Upper Crock","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":48399,"Imagen":""},{"Nombre":"Gatito Cachorro Kitten","Marca":"Upper Crock","Mascota":"gatos","Categoria":"alimentos","Peso":"1 kg","Precio":11599,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-upper-crock-gatito-cachorro.jpg?v=1770067946&width=600"},{"Nombre":"Gatito Cachorro Kitten","Marca":"Upper Crock","Mascota":"gatos","Categoria":"alimentos","Peso":"7 kg","Precio":44399,"Imagen":""},{"Nombre":"Gato Adulto Urinary","Marca":"Upper Crock","Mascota":"gatos","Categoria":"alimentos","Peso":"3 kg","Precio":24499,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-upper-crock-gato-adulto-urinary.jpg?v=1770067876&width=600"},{"Nombre":"Gato Adulto Urinary","Marca":"Upper Crock","Mascota":"gatos","Categoria":"alimentos","Peso":"10 kg","Precio":60799,"Imagen":""},{"Nombre":"Perro Adulto Cerdo y Arroz","Marca":"Upper Crock","Mascota":"perros","Categoria":"alimentos","Peso":"15 kg","Precio":71399,"Imagen":"https://mendoza.pluspet.com.ar/cdn/shop/files/alimento-upper-crock-perro-adulto-cerdo.jpg?v=1770068043&width=600"}];
+
+    const PLACEHOLDER_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+        <rect width="300" height="300" fill="#F4F4F2"/>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#9E9D95" font-family="sans-serif" font-size="18">Sin foto</text>
+      </svg>`
+    );
+
+    const state = {
+      view: "home", // "home" | "catalog"
+      products: [],
+      pet: "todos",
+      brand: "todas",
+      type: "todos",
+      search: "",
+      sort: "default",
+      selectedVariant: {}
+    };
+
+    function buildGeneralWaLink(extraText = "") {
+      const base = extraText
+        ? `Hola! Estoy buscando "${extraText}" y no lo encontré en el catálogo, ¿me podrás ayudar?`
+        : `Hola! Estoy buscando un producto que no encontré en el catálogo, te cuento qué necesito:`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(base)}`;
+    }
+
+    function buildProductWaLink(prod, variant) {
+      const msg = `Hola! Quiero consultar por ${prod.marca} ${prod.nombre} (${variant.peso}) — ${formatARS(variant.precio)}.`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      const clean = text.replace(/^\uFEFF/, "");
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i], next = clean[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cell += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else cell += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ',') { row.push(cell.trim()); cell = ""; }
+          else if (ch === '\n' || ch === '\r') {
+            if (ch === '\r' && next === '\n') i++;
+            row.push(cell.trim());
+            if (row.some(c => c !== "")) rows.push(row);
+            row = []; cell = "";
+          } else cell += ch;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(c => c !== "")) rows.push(row);
+      }
+      if (rows.length < 2) return [];
+      const headers = rows[0];
+      return rows.slice(1).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = r[idx] ?? "");
+        return obj;
+      });
+    }
+
+    function groupProducts(rows) {
+      const map = new Map();
+      rows.forEach((r, idx) => {
+        const marca = String(r.Marca || "").trim();
+        const nombre = String(r.Nombre || "").trim();
+        const peso = String(r.Peso || "").trim();
+        const precio = Number(String(r.Precio || "0").replace(/[^0-9]/g, ""));
+        if (!marca || !nombre || !precio) return;
+
+        const key = `${marca}||${nombre}`;
+        if (!map.has(key)) {
+          map.set(key, {
+            id: key,
+            order: idx,
+            nombre,
+            marca,
+            mascota: String(r.Mascota || "perros").trim().toLowerCase(),
+            imagen: String(r.Imagen || "").trim(),
+            variants: []
+          });
+        }
+        const prod = map.get(key);
+        if (!prod.imagen && r.Imagen) prod.imagen = String(r.Imagen).trim();
+        prod.variants.push({ peso, precio });
+      });
+      return Array.from(map.values());
+    }
+
+    function formatARS(num) {
+      return "$" + Number(num).toLocaleString("es-AR");
+    }
+
+    function matchesType(prod, type) {
+      if (type === "todos") return true;
+      const n = prod.nombre.toLowerCase();
+      if (type === "cachorro") return /cachorro|puppy|kitten|gatito|junior|babycat/.test(n);
+      if (type === "adulto") return /adult|adulto/.test(n) && !/senior|ageing|7\+|8\+|10\+|12\+/.test(n);
+      if (type === "senior") return /senior|ageing|7\+|8\+|10\+|12\+|5\+/.test(n);
+      if (type === "urinario") return /urinary|urinario|renal/.test(n);
+      if (type === "control") return /weight|peso|light|castrado|esterilizado|sterilized|obesidad|satiety|bajas calor/.test(n);
+      if (type === "humedo") return /^lata|^pouch|wet/.test(n);
+      return true;
+    }
+
+    function setView(viewName) {
+      state.view = viewName;
+      document.getElementById("homeView").classList.toggle("hidden", viewName !== "home");
+      document.getElementById("catalogView").classList.toggle("active", viewName === "catalog");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (viewName === "catalog") {
+        syncControlsUI();
+        renderGrid();
+      }
+    }
+
+    function renderHomeBrands() {
+      const counts = new Map();
+      state.products.forEach(p => counts.set(p.marca, (counts.get(p.marca) || 0) + 1));
+      const container = document.getElementById("homeBrands");
+      container.innerHTML = Array.from(counts.entries()).map(([brand, count]) => `
+        <button class="home-brand-card" data-open-brand="${brand}">
+          <strong>${brand}</strong>
+          <span>${count} productos</span>
+        </button>
+      `).join("");
+    }
+
+    function renderBrandPills() {
+      const brands = ["todas", ...new Set(state.products.map(p => p.marca))];
+      const container = document.getElementById("brandFilters");
+      container.innerHTML = brands.map(b => `
+        <button class="pill ${state.brand === b ? "active" : ""}" data-brand="${b}">
+          ${b === "todas" ? "Todas las marcas" : b}
+        </button>
+      `).join("");
+    }
+
+    function syncControlsUI() {
+      document.querySelectorAll(".pet-tab").forEach(b => {
+        b.classList.toggle("active", b.dataset.pet === state.pet);
+      });
+      document.querySelectorAll("#typeFilters .sub-pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.type === state.type);
+      });
+      renderBrandPills();
+    }
+
+    function getFilteredProducts() {
+      const q = state.search.trim().toLowerCase();
+      let list = state.products.filter(p => {
+        if (state.pet !== "todos" && p.mascota !== state.pet) return false;
+        if (state.brand !== "todas" && p.marca !== state.brand) return false;
+        if (!matchesType(p, state.type)) return false;
+        if (q) {
+          const hay = `${p.marca} ${p.nombre} ${p.mascota} ${p.variants.map(v => v.peso).join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === "price-asc") {
+        list = [...list].sort((a, b) => a.variants[0].precio - b.variants[0].precio);
+      } else if (state.sort === "price-desc") {
+        list = [...list].sort((a, b) => b.variants[0].precio - a.variants[0].precio);
+      } else if (state.sort === "name-asc") {
+        list = [...list].sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+      }
+      return list;
+    }
+
+    function renderGrid() {
+      const list = getFilteredProducts();
+      const grid = document.getElementById("catalogGrid");
+      const empty = document.getElementById("emptyState");
+      document.getElementById("countLabel").textContent = `${list.length} productos`;
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        empty.style.display = "flex";
+        document.getElementById("emptyWaBtn").href = buildGeneralWaLink(state.search.trim());
+        return;
+      }
+      empty.style.display = "none";
+
+      grid.innerHTML = list.map(prod => {
+        const vIdx = state.selectedVariant[prod.id] ?? 0;
+        const activeVar = prod.variants[vIdx] || prod.variants[0];
+        const imgSrc = prod.imagen || PLACEHOLDER_IMG;
+
+        const weightsHtml = prod.variants.map((v, i) => `
+          <button class="weight-btn ${i === vIdx ? "active" : ""}" data-prod="${encodeURIComponent(prod.id)}" data-idx="${i}">
+            ${v.peso}
+          </button>
+        `).join("");
+
+        return `
+          <article class="card">
+            <div class="img-box">
+              <img src="${imgSrc}" alt="${prod.marca} ${prod.nombre}" loading="lazy" onerror="this.src='${PLACEHOLDER_IMG}'" />
+            </div>
+            <div class="card-meta">
+              <span class="card-brand">${prod.marca}</span>
+              <span class="card-pet">${prod.mascota}</span>
+            </div>
+            <h2 class="card-title">${prod.nombre}</h2>
+            <div class="weights">${weightsHtml}</div>
+            <div class="card-footer">
+              <span class="price">${formatARS(activeVar.precio)}</span>
+              <a class="wa-btn card-wa" href="${buildProductWaLink(prod, activeVar)}" target="_blank" rel="noopener">
+                Consultar
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function loadCatalog() {
+      // Set static WhatsApp links
+      const generalLink = buildGeneralWaLink();
+      document.getElementById("topWaLink").href = generalLink;
+      document.getElementById("homeWaBannerBtn").href = generalLink;
+      document.getElementById("footerWaBannerBtn").href = generalLink;
+
+      if (SHEET_CSV_URL.trim()) {
+        try {
+          const sep = SHEET_CSV_URL.includes("?") ? "&" : "?";
+          const res = await fetch(`${SHEET_CSV_URL.trim()}${sep}t=${Date.now()}`, { cache: "no-store" });
+          if (res.ok) {
+            const parsed = parseCSV(await res.text());
+            if (parsed.length > 0) {
+              state.products = groupProducts(parsed);
+              renderHomeBrands();
+              return;
+            }
+          }
+        } catch (e) {
+          // Si falla la red, usa el respaldo embebido
+        }
+      }
+
+      state.products = groupProducts(FALLBACK_DATA);
+      renderHomeBrands();
+    }
+
+    // ===== EVENTOS =====
+    document.getElementById("homeLogoBtn").addEventListener("click", () => {
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      setView("home");
+    });
+
+    document.getElementById("backHomeBtn").addEventListener("click", () => {
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      setView("home");
+    });
+
+    document.querySelectorAll("[data-open-pet]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.pet = btn.dataset.openPet;
+        state.brand = "todas";
+        state.type = "todos";
+        state.search = "";
+        document.getElementById("searchInput").value = "";
+        setView("catalog");
+      });
+    });
+
+    document.getElementById("viewAllBtn").addEventListener("click", () => {
+      state.pet = "todos";
+      state.brand = "todas";
+      state.type = "todos";
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      setView("catalog");
+    });
+
+    document.getElementById("homeBrands").addEventListener("click", e => {
+      const btn = e.target.closest("[data-open-brand]");
+      if (!btn) return;
+      state.pet = "todos";
+      state.brand = btn.dataset.openBrand;
+      state.type = "todos";
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      setView("catalog");
+    });
+
+    document.getElementById("quickTags").addEventListener("click", e => {
+      const btn = e.target.closest("[data-quick-type]");
+      if (!btn) return;
+      state.pet = "todos";
+      state.brand = "todas";
+      state.type = btn.dataset.quickType;
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      setView("catalog");
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    searchInput.addEventListener("input", e => {
+      state.search = e.target.value;
+      if (state.search.trim().length > 0 && state.view === "home") {
+        state.pet = "todos";
+        state.brand = "todas";
+        state.type = "todos";
+        setView("catalog");
+      } else if (state.view === "catalog") {
+        renderGrid();
+      }
+    });
+
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      state.search = searchInput.value;
+      if (state.view === "home") {
+        state.pet = "todos";
+        state.brand = "todas";
+        state.type = "todos";
+        setView("catalog");
+      } else {
+        renderGrid();
+      }
+    });
+
+    document.getElementById("petTabs").addEventListener("click", e => {
+      const btn = e.target.closest(".pet-tab");
+      if (!btn) return;
+      state.pet = btn.dataset.pet;
+      syncControlsUI();
+      renderGrid();
+    });
+
+    document.getElementById("brandFilters").addEventListener("click", e => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      state.brand = btn.dataset.brand;
+      syncControlsUI();
+      renderGrid();
+    });
+
+    document.getElementById("typeFilters").addEventListener("click", e => {
+      const btn = e.target.closest(".sub-pill");
+      if (!btn) return;
+      state.type = btn.dataset.type;
+      syncControlsUI();
+      renderGrid();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", e => {
+      state.sort = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById("catalogGrid").addEventListener("click", e => {
+      const btn = e.target.closest(".weight-btn");
+      if (!btn) return;
+      const prodId = decodeURIComponent(btn.dataset.prod);
+      state.selectedVariant[prodId] = Number(btn.dataset.idx);
+      renderGrid();
+    });
+
+    loadCatalog();
+  </script>
+</body>
+</html>
