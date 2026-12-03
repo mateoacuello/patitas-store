@@ -467,7 +467,7 @@
       cursor: pointer;
       font-family: inherit;
       text-align: center;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      transition: box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1287,7 +1287,7 @@
       const safeBrand = String(brand || "").replace(/"/g, "&quot;");
       const primarySrc = BRAND_LOGO_FILES[key] || BRAND_EMBEDDED_DATA[key];
       if (primarySrc) {
-        return `<span class="brand-logo-wrap"><img src="${primarySrc}" alt="${safeBrand}" class="brand-logo-img" loading="lazy" onerror="handleBrandLogoError(this, '${safeBrand.replace(/'/g, "\'")}')" /></span>`;
+        return `<span class="brand-logo-wrap"><img src="${primarySrc}" alt="${safeBrand}" class="brand-logo-img" loading="eager" decoding="sync" onerror="handleBrandLogoError(this, '${safeBrand.replace(/'/g, "\'")}')" /></span>`;
       }
       if (BRAND_FALLBACK_SVGS[key]) {
         return `<span class="brand-logo-wrap">${BRAND_FALLBACK_SVGS[key]}</span>`;
@@ -1402,14 +1402,15 @@
       const counts = new Map();
       state.products.forEach(p => counts.set(p.marca, (counts.get(p.marca) || 0) + 1));
       const container = document.getElementById("homeBrands");
-      const nextHtml = Array.from(counts.entries()).map(([brand, count]) => `
+      const currentBrands = Array.from(container.querySelectorAll("[data-open-brand]")).map(el => el.dataset.openBrand);
+      const nextBrands = Array.from(counts.keys());
+      const sameOrder = currentBrands.length === nextBrands.length && currentBrands.every((b, i) => b === nextBrands[i]);
+      if (sameOrder && container.children.length > 0) return;
+      container.innerHTML = nextBrands.map(brand => `
         <button class="home-brand-card" data-open-brand="${brand}" title="${brand}">
           ${getBrandCardVisual(brand)}
         </button>
       `).join("");
-      if (container.innerHTML !== nextHtml) {
-        container.innerHTML = nextHtml;
-      }
     }
 
     async function loadCatalog() {
@@ -1599,6 +1600,8 @@
 
     initHeroPhoto("dogPhoto", "dogVideo", '[data-open-pet="perros"]');
     initHeroPhoto("catPhoto", "catVideo", '[data-open-pet="gatos"]');
+    state.products = groupProducts(FALLBACK_DATA);
+    renderHomeBrandsIfChanged();
     loadCatalog();
   </script>
 </body>
