@@ -1285,9 +1285,13 @@
       const rawKey = String(brand || "").trim().toLowerCase().replace(/\s+/g, " ");
       const key = rawKey === "ken-l" ? "ken l" : rawKey;
       const safeBrand = String(brand || "").replace(/"/g, "&quot;");
-      const primarySrc = BRAND_LOGO_FILES[key] || BRAND_EMBEDDED_DATA[key];
+      const primarySrc = BRAND_EMBEDDED_DATA[key] || BRAND_LOGO_FILES[key];
+      const fallbackFileSrc = BRAND_LOGO_FILES[key];
       if (primarySrc) {
-        return `<span class="brand-logo-wrap"><img src="${primarySrc}" alt="${safeBrand}" class="brand-logo-img" loading="eager" decoding="sync" onerror="handleBrandLogoError(this, '${safeBrand.replace(/'/g, "\'")}')" /></span>`;
+        const onErr = (fallbackFileSrc && primarySrc !== fallbackFileSrc)
+          ? `this.onerror=null;this.src='${fallbackFileSrc}';`
+          : `handleBrandLogoError(this, '${safeBrand.replace(/'/g, "\\'")}')`;
+        return `<span class="brand-logo-wrap"><img src="${primarySrc}" alt="${safeBrand}" class="brand-logo-img" loading="eager" decoding="sync" onerror="${onErr}" /></span>`;
       }
       if (BRAND_FALLBACK_SVGS[key]) {
         return `<span class="brand-logo-wrap">${BRAND_FALLBACK_SVGS[key]}</span>`;
