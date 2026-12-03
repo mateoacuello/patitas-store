@@ -1169,6 +1169,23 @@
       }).join("");
     }
 
+    const CACHE_KEY = "patitas_catalog_cache_v1";
+
+    function renderHomeBrandsIfChanged() {
+      const counts = new Map();
+      state.products.forEach(p => counts.set(p.marca, (counts.get(p.marca) || 0) + 1));
+      const container = document.getElementById("homeBrands");
+      const nextHtml = Array.from(counts.entries()).map(([brand, count]) => `
+        <button class="home-brand-card" data-open-brand="${brand}">
+          <strong>${brand}</strong>
+          <span>${count} productos</span>
+        </button>
+      `).join("");
+      if (container.innerHTML !== nextHtml) {
+        container.innerHTML = nextHtml;
+      }
+    }
+
     async function loadCatalog() {
       const missingProductLink = buildMissingProductWaLink();
       document.getElementById("topWaLink").href = buildTopbarWaLink();
@@ -1176,6 +1193,22 @@
       document.getElementById("footerWaBannerBtn").href = missingProductLink;
       document.getElementById("emptyWaBtn").href = missingProductLink;
 
+      // 1. Pintamos al instante desde caché local o respaldo para evitar saltos/titileo
+      let initialRows = FALLBACK_DATA;
+      try {
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) {
+          const parsedCache = JSON.parse(cached);
+          if (Array.isArray(parsedCache) && parsedCache.length > 0) {
+            initialRows = parsedCache;
+          }
+        }
+      } catch (e) {}
+
+      state.products = groupProducts(initialRows);
+      renderHomeBrandsIfChanged();
+
+      // 2. Actualizamos en segundo plano desde Google Sheets sin vaciar la pantalla
       if (SHEET_CSV_URL.trim()) {
         try {
           const sep = SHEET_CSV_URL.includes("?") ? "&" : "?";
@@ -1183,22 +1216,19 @@
           if (res.ok) {
             const parsed = parseCSV(await res.text());
             if (parsed.length > 0) {
+              try { localStorage.setItem(CACHE_KEY, JSON.stringify(parsed)); } catch (e) {}
               state.products = groupProducts(parsed);
-              renderHomeBrands();
+              renderHomeBrandsIfChanged();
               if (state.view === "catalog") {
                 syncControlsUI();
                 renderGrid();
               }
-              return;
             }
           }
         } catch (e) {
-          // Si falla la red, usa el respaldo embebido
+          // Si falla la red, ya quedaron cargados los datos iniciales
         }
       }
-
-      state.products = groupProducts(FALLBACK_DATA);
-      renderHomeBrands();
     }
 
     // ===== EVENTOS =====
