@@ -70,14 +70,18 @@
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--text);
-      color: var(--yellow);
-      display: grid;
-      place-items: center;
-      font-size: 18px;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .brand-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .brand-name {
@@ -90,7 +94,7 @@
     .loc-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       background: var(--text);
       color: #FFFFFF;
       font-size: 0.78rem;
@@ -98,6 +102,22 @@
       padding: 6px 12px;
       border-radius: 999px;
       flex-shrink: 0;
+    }
+    .loc-pin {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .loc-pin svg {
+      width: 11px;
+      height: 11px;
+      display: block;
     }
 
     .search-wrap {
@@ -135,7 +155,11 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      font-size: 0.9rem;
+    }
+    .search-btn svg {
+      width: 16px;
+      height: 16px;
+      display: block;
     }
 
     .topbar-wa {
@@ -204,7 +228,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      flex: 1;
+      max-width: 54%;
       padding: 4px 0;
       z-index: 2;
     }
@@ -251,20 +275,20 @@
       transform: translateX(3px);
     }
 
-    /* Marco del video interactivo */
+    /* Fotos completas integradas de borde a borde en la tarjeta amarilla */
     .pet-media {
-      position: relative;
-      width: 210px;
-      height: 250px;
-      border-radius: 18px;
-      overflow: hidden;
-      flex-shrink: 0;
-      align-self: center;
-      background: rgba(24, 24, 22, 0.06);
-      box-shadow: 0 12px 24px rgba(24, 24, 22, 0.14);
+      position: absolute;
+      right: 6px;
+      bottom: 0;
+      top: 0;
+      width: 58%;
+      overflow: visible;
+      background: transparent;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      align-items: flex-end;
+      justify-content: flex-end;
+      pointer-events: none;
+      z-index: 1;
     }
 
     .pet-media video {
@@ -301,6 +325,38 @@
 
     .hero-card:hover .pet-media video.is-pillarboxed.is-ready {
       transform: translateX(-50%) scale(1.05);
+    }
+
+    .pet-media img.pet-photo {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      object-position: bottom right;
+      transform-origin: bottom center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+      pointer-events: none;
+      user-select: none;
+    }
+    /* Compensamos el espacio transparente superior de cada PNG para que lleguen hasta arriba */
+    #dogPhoto {
+      height: 150%;
+      margin-right: -4px;
+    }
+    #catPhoto {
+      height: 126%;
+      margin-right: -6px;
+    }
+    .hero-card:hover .pet-media img.pet-photo {
+      transform: scale(1.04);
+    }
+    .hero-card.is-pressed .pet-media img.pet-photo {
+      transform: scale(0.98) rotate(-1.2deg);
+    }
+    .hero-card--cat:hover .pet-media img.pet-photo {
+      transform: scale(1.04) rotate(1deg);
     }
 
     /* Respaldo SVG si todavía no se subieron los videos */
@@ -352,6 +408,12 @@
       white-space: nowrap;
     }
     .wa-btn:hover { background: var(--wa-hover); }
+    .wa-ico {
+      width: 17px;
+      height: 17px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
 
     /* ===== SECCIÓN MARCAS Y ACCESOS EN HOME ===== */
     .section-head {
@@ -614,14 +676,18 @@
     @media (max-width: 820px) {
       .hero-grid { grid-template-columns: 1fr; gap: 14px; }
       .hero-card { min-height: 195px; padding: 16px 18px; gap: 14px; }
-      .pet-media { width: 132px; height: 165px; border-radius: 14px; }
+      .pet-media { width: 52%; right: 4px; }
+      #dogPhoto { height: 142%; }
+      #catPhoto { height: 122%; }
       .hero-title { font-size: 1.55rem; }
       .hero-sub { font-size: 0.86rem; }
     }
 
     @media (max-width: 760px) {
       .topbar { padding: 10px 12px; gap: 10px; }
-      .loc-pill, .topbar-wa { display: none; }
+      .topbar-wa { display: none; }
+      .brand { order: 1; }
+      .loc-pill { order: 2; margin-left: auto; padding: 5px 10px; font-size: 0.74rem; }
       .search-wrap { width: 100%; order: 3; min-width: 100%; }
       .meta-controls { width: 100%; justify-content: space-between; margin-left: 0; }
     }
@@ -641,19 +707,39 @@
   <div class="topbar-wrap">
     <header class="topbar">
       <button class="brand" id="homeLogoBtn" title="Volver al inicio">
-        <span class="brand-icon">🐾</span>
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="7.5" cy="11.5" rx="2.5" ry="3.4" transform="rotate(-14 7.5 11.5)" fill="currentColor"/>
+            <ellipse cx="12.2" cy="8.5" rx="2.4" ry="3.3" transform="rotate(-5 12.2 8.5)" fill="currentColor"/>
+            <ellipse cx="17.2" cy="8.8" rx="2.4" ry="3.3" transform="rotate(8 17.2 8.8)" fill="currentColor"/>
+            <ellipse cx="21.4" cy="12.2" rx="2.3" ry="3.2" transform="rotate(18 21.4 12.2)" fill="currentColor"/>
+            <path d="M14.2 13.8C11.2 13.8 8.2 16.4 8.2 19.6C8.2 21.9 10.1 23.2 12.2 22.7C13.1 22.5 13.7 22.3 14.3 22.3C14.9 22.3 15.5 22.5 16.4 22.7C18.5 23.2 20.4 21.9 20.4 19.6C20.4 16.4 17.2 13.8 14.2 13.8Z" fill="currentColor"/>
+          </svg>
+        </span>
         <span class="brand-name">Patitas Store</span>
       </button>
 
-      <span class="loc-pill">📍 Mendoza</span>
+      <span class="loc-pill">
+        <span class="loc-pin" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C7.86 2 4.5 5.36 4.5 9.5C4.5 15.12 12 22 12 22C12 22 19.5 15.12 19.5 9.5C19.5 5.36 16.14 2 12 2ZM12 12.5C10.34 12.5 9 11.16 9 9.5C9 7.84 10.34 6.5 12 6.5C13.66 6.5 15 7.84 15 9.5C15 11.16 13.66 12.5 12 12.5Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>Mendoza</span>
+      </span>
 
       <div class="search-wrap">
         <input type="search" id="searchInput" placeholder="Buscar marca, alimento o peso..." autocomplete="off" />
-        <button class="search-btn" id="searchBtn" aria-label="Buscar">🔍</button>
+        <button class="search-btn" id="searchBtn" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" stroke="#FFFFFF" stroke-width="2.6"/>
+            <line x1="15.5" y1="15.5" x2="20.5" y2="20.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
 
       <a class="topbar-wa" id="topWaLink" href="#" target="_blank" rel="noopener">
-        💬 WhatsApp
+        <svg class="wa-ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.02c-.25.7-1.43 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37.2 0 .4.01.57.01.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.12.08.7-.17 1.4z"/></svg> WhatsApp
       </a>
     </header>
   </div>
@@ -675,29 +761,14 @@
             </div>
           </div>
 
-          <div class="pet-media">
+          <div class="pet-media" id="dogMediaBox">
+            <img id="dogPhoto" class="pet-photo" src="perro.png" alt="Perro Patitas Store" fetchpriority="high" decoding="sync" />
             <video id="dogVideo" src="perro.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-            <div class="hero-fallback" id="dogFallback">
-              <svg viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <ellipse cx="110" cy="166" rx="64" ry="9" fill="#181816" fill-opacity="0.12"/>
-                <path d="M58 64C40 52 24 68 29 94C33 114 48 122 57 110" fill="#181816"/>
-                <path d="M162 64C180 52 196 68 191 94C187 114 172 122 163 110" fill="#181816"/>
-                <rect x="64" y="128" width="92" height="36" rx="18" fill="#181816"/>
-                <rect x="76" y="132" width="68" height="14" rx="7" fill="#0EA5E9"/>
-                <circle cx="110" cy="148" r="7" fill="#FFD400"/>
-                <ellipse cx="110" cy="84" rx="54" ry="52" fill="#FFFFFF" stroke="#181816" stroke-width="5"/>
-                <circle cx="88" cy="76" r="6.5" fill="#181816"/>
-                <circle cx="132" cy="76" r="6.5" fill="#181816"/>
-                <ellipse cx="110" cy="95" rx="11" ry="8" fill="#181816"/>
-                <path d="M100 107C104 114 116 114 120 107" stroke="#181816" stroke-width="4" stroke-linecap="round"/>
-                <path d="M104 112C104 120 116 120 116 112" fill="#F43F5E"/>
-              </svg>
-            </div>
           </div>
         </button>
 
         <!-- TARJETA GATOS -->
-        <button class="hero-card" data-open-pet="gatos">
+        <button class="hero-card hero-card--cat" data-open-pet="gatos">
           <div class="hero-copy">
             <div>
               <div class="hero-title">Gatos</div>
@@ -709,25 +780,9 @@
             </div>
           </div>
 
-          <div class="pet-media">
+          <div class="pet-media" id="catMediaBox">
+            <img id="catPhoto" class="pet-photo" src="gato.png" alt="Gato Patitas Store" fetchpriority="high" decoding="sync" />
             <video id="catVideo" src="gato.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-            <div class="hero-fallback" id="catFallback">
-              <svg viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <ellipse cx="110" cy="166" rx="64" ry="9" fill="#181816" fill-opacity="0.12"/>
-                <path d="M62 72L52 24L96 48Z" fill="#FFFFFF" stroke="#181816" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M158 72L168 24L124 48Z" fill="#FFFFFF" stroke="#181816" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M65 62L60 36L84 50Z" fill="#FDA4AF"/>
-                <path d="M155 62L160 36L136 50Z" fill="#FDA4AF"/>
-                <rect x="68" y="130" width="84" height="34" rx="17" fill="#181816"/>
-                <rect x="78" y="134" width="64" height="12" rx="6" fill="#F97316"/>
-                <circle cx="110" cy="148" r="7" fill="#FFD400"/>
-                <ellipse cx="110" cy="88" rx="52" ry="46" fill="#FFFFFF" stroke="#181816" stroke-width="5"/>
-                <circle cx="90" cy="82" r="6.5" fill="#181816"/>
-                <circle cx="130" cy="82" r="6.5" fill="#181816"/>
-                <path d="M104 94H116L110 101Z" fill="#F43F5E"/>
-                <path d="M110 101C107 107 100 107 98 103M110 101C113 107 120 107 122 103" stroke="#181816" stroke-width="3.5" stroke-linecap="round"/>
-              </svg>
-            </div>
           </div>
         </button>
       </div>
@@ -739,7 +794,7 @@
           <p>En caso de buscar un producto que no se encuentre en el catálogo, escribime por WhatsApp, contame qué buscás y vemos cómo lo resolvemos.</p>
         </div>
         <a class="wa-btn" id="homeWaBannerBtn" href="#" target="_blank" rel="noopener">
-          💬 Escribime por WhatsApp
+          <svg class="wa-ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.02c-.25.7-1.43 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37.2 0 .4.01.57.01.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.12.08.7-.17 1.4z"/></svg> Escribime por WhatsApp
         </a>
       </div>
 
@@ -808,7 +863,7 @@
         <strong>No encontramos ese producto en el catálogo</strong>
         <p>En caso de buscar un producto que no se encuentre en el catálogo, escribime por WhatsApp, contame qué buscás y vemos cómo lo resolvemos.</p>
         <a class="wa-btn" id="emptyWaBtn" href="#" target="_blank" rel="noopener">
-          💬 Consultar por WhatsApp
+          <svg class="wa-ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.02c-.25.7-1.43 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37.2 0 .4.01.57.01.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.12.08.7-.17 1.4z"/></svg> Consultar por WhatsApp
         </a>
       </div>
 
@@ -818,7 +873,7 @@
           <p>En caso de buscar un producto que no se encuentre en el catálogo, escribime por WhatsApp, contame qué buscás y vemos cómo lo resolvemos.</p>
         </div>
         <a class="wa-btn" id="footerWaBannerBtn" href="#" target="_blank" rel="noopener">
-          💬 Escribime por WhatsApp
+          <svg class="wa-ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.02c-.25.7-1.43 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37.2 0 .4.01.57.01.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.12.08.7-.17 1.4z"/></svg> Escribime por WhatsApp
         </a>
       </div>
     </section>
@@ -862,10 +917,15 @@
         if (video.videoWidth > video.videoHeight) {
           video.classList.add("is-pillarboxed");
         }
-        video.classList.add("is-ready");
         fallback.style.display = "none";
+        video.classList.add("is-ready");
         video.play().catch(() => {});
       };
+
+      video.addEventListener("error", () => {
+        video.classList.remove("is-ready");
+        fallback.style.display = "flex";
+      }, { once: true });
 
       if (video.readyState >= 1 && video.videoWidth > 0) {
         activate();
@@ -913,7 +973,7 @@
     }
 
     function buildProductWaLink(prod, variant) {
-      const msg = `¡Hola Mateo! Estuve viendo el catálogo de Patitas Store 🐾 y quería consultar si tenías disponibilidad de: ${prod.marca} ${prod.nombre} (${variant.peso}) — ${formatARS(variant.precio)}.`;
+      const msg = `¡Hola Mateo! Estuve viendo el catálogo de Patitas Store 🐾 y quería consultar si tenías disponibilidad de: *${prod.marca} ${prod.nombre} (${variant.peso}) — ${formatARS(variant.precio)}*.`;
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
@@ -1258,8 +1318,42 @@
       renderGrid();
     });
 
-    initHeroVideo("dogVideo", "dogFallback", null);
-    initHeroVideo("catVideo", "catFallback", 2.8);
+    // ===== FOTOS PNG INTERACTIVAS DE PERRO Y GATO =====
+    function initHeroPhoto(photoId, videoId, cardSelector) {
+      const img = document.getElementById(photoId);
+      const video = document.getElementById(videoId);
+      if (!img) return;
+
+      if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+        video.style.display = "none";
+        video.classList.remove("is-ready");
+      }
+
+      const card = document.querySelector(cardSelector);
+      if (card) {
+        card.addEventListener("pointermove", e => {
+          const rect = card.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          img.style.transform = `translate3d(${(nx * 5).toFixed(1)}px, ${(ny * 3).toFixed(1)}px, 0) scale(1.04) rotate(${(nx * 1.8).toFixed(1)}deg)`;
+        });
+
+        const resetTransform = () => {
+          img.style.transform = "";
+          card.classList.remove("is-pressed");
+        };
+
+        card.addEventListener("pointerleave", resetTransform);
+        card.addEventListener("pointerdown", () => card.classList.add("is-pressed"));
+        card.addEventListener("pointerup", () => card.classList.remove("is-pressed"));
+      }
+    }
+
+    initHeroPhoto("dogPhoto", "dogVideo", '[data-open-pet="perros"]');
+    initHeroPhoto("catPhoto", "catVideo", '[data-open-pet="gatos"]');
     loadCatalog();
   </script>
 </body>
