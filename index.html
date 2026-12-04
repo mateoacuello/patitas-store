@@ -8,6 +8,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
+    @media (hover: none) {
+      .hero-card:hover { transform: none; box-shadow: none; border-color: transparent; }
+      .home-brand-card:hover { transform: none; box-shadow: none; border-color: var(--border); background: var(--surface); }
+      .card:hover { transform: none; box-shadow: none; }
+      .hero-card,
+      .home-brand-card,
+      .card {
+        transition: none !important;
+      }
+    }
+    @media (max-width: 900px) {
+      .topbar-wrap {
+        position: static !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: var(--bg) !important;
+      }
+    }
     :root {
       --salmon: #8BB8D8;
       --salmon-hover: #73A4C7;
