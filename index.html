@@ -803,7 +803,7 @@
         flex-direction: column;
         justify-content: space-between;
         align-items: stretch;
-        min-height: 278px;
+        min-height: 294px;
         padding: 0;
         gap: 0;
         border-radius: 18px;
@@ -811,7 +811,7 @@
       .hero-copy {
         order: 2;
         max-width: 100%;
-        padding: 10px 14px 14px;
+        padding: 10px 11px 14px;
         gap: 4px;
         justify-content: flex-start;
         background: var(--salmon);
@@ -821,9 +821,10 @@
         line-height: 1.1;
       }
       .hero-sub {
-        font-size: 0.8rem;
-        line-height: 1.3;
+        font-size: 0.73rem;
+        line-height: 1.32;
         margin-top: 2px;
+        letter-spacing: -0.01em;
       }
       .hero-sub .no-split {
         white-space: nowrap;
@@ -846,8 +847,8 @@
         position: relative;
         inset: auto;
         width: 100%;
-        height: 166px;
-        padding: 8px 6px 0;
+        height: 182px;
+        padding: 6px 4px 0;
         overflow: hidden;
         align-items: flex-end;
         justify-content: center;
@@ -855,15 +856,15 @@
       #dogPhoto,
       #catPhoto {
         position: relative;
-        height: 118%;
+        height: 124%;
         width: auto;
-        max-width: 108%;
+        max-width: 114%;
         margin: 0;
         object-fit: contain;
         object-position: bottom center;
       }
       #catPhoto {
-        height: 114%;
+        height: 120%;
       }
       .pet-media video {
         display: none;
@@ -940,7 +941,7 @@
           <div class="hero-copy">
             <div>
               <div class="hero-title">Perros</div>
-              <div class="hero-sub">Cachorro · Adulto · <span class="no-split">Senior ·</span> Clínicos</div>
+              <div class="hero-sub">Cachorro · Adulto · <span class="no-split">Senior ·</span> <span class="no-split">Clínicos</span></div>
             </div>
             <div class="hero-cta">
               <span>Ver alimentos</span>
@@ -959,7 +960,7 @@
           <div class="hero-copy">
             <div>
               <div class="hero-title">Gatos</div>
-              <div class="hero-sub">Gatito · Adulto · Castrado · Urinary</div>
+              <div class="hero-sub">Gatito · Adulto · <span class="no-split">Castrado ·</span> <span class="no-split">Urinary</span></div>
             </div>
             <div class="hero-cta">
               <span>Ver alimentos</span>
